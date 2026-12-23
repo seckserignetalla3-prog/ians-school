@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IANS SCHOOL</title>
+</head>
+<body style="background-color: lightblue; text-align: center;+ center">
+  <img src="logo.jpeg" alt="Logo" width="150">
+  <h1>Bienvenue à IANS SCHOOL</h1>
+  <p>la meilleure école pour apprendre et réussir</p>
+  <h2>Notre école</h2>
+  <img src="batiment.jpeg" alt="Bâtiment" width="500">
+  <p>institut islamique al imam ahmad ndack seck crée en 2007</p>
+  <p>il est situé à Thiés ,quartier Silmang,sur la route Keur Thiém</p>
+  <p>la mémorisation du saint coran et l'apprentissage de la langue arabe</p>
+  <p>formation des cadres réligieux ,taekwondo et permis de conduire</p>
+  <h2>Inscription</h2>
+  <button style="background-color: blue; padding: 10px 20px; x; color
+  h2 inscription: white;">Inscrire</button>
+  <p>nom</p>
+<input type="text" ID="NOM">
+  <p>prénom</p>
+  <input type="text" ID="PRENOM">
+  <p>téléphone</p>
+  <input type="text" ID="TELEPHONE">
+<button onclick=" envoyerwhatsapp('Inscription envoyée !')"> Envoyer</button>
+<script>
+function envoyerwhatsapp(){
+let message = "Nouvelle inscription IANS SCHOOL\nNom: " + document.getElementById("NOM").value + "\nPrenom: " + document.getElementById("PRENOM").value + "\nTelephone: " + document.getElementById("TELEPHONE").value;
+window.open("https://wa.me/221754467620?text=" + encodeURIComponent(message));
+}
+ </script>
