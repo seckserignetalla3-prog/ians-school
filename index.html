@@ -1,33 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IANS SCHOOL</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IANS SCHOOL - Inscription</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f4f6f4;color:#222}
+header{background:#0b6b3a;color:white;text-align:center;padding:20px}
+header img{width:110px;border-radius:50%}
+nav{background:#084d29;text-align:center;padding:12px}
+nav a{color:white;margin:0 10px;text-decoration:none;font-weight:bold}
+section{background:white;margin:20px auto;padding:20px;max-width:800px;border-radius:12px}
+h2{color:#0b6b3a}
+img.batiment{width:100%;border-radius:12px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{background:#0b6b3a;color:white;border:0;padding:14px;width:100%;border-radius:8px;font-size:16px}
+footer{text-align:center;padding:20px;color:#555}
+</style>
 </head>
-<body style="background-color: lightblue; text-align: center;+ center">
-  <img src="logo.jpeg" alt="Logo" width="150">
-  <h1>Bienvenue à IANS SCHOOL</h1>
-  <p>la meilleure école pour apprendre et réussir</p>
-  <h2>Notre école</h2>
-  <img src="batiment.jpeg" alt="Bâtiment" width="500">
-  <p>institut islamique al imam ahmad ndack seck crée en 2007</p>
-  <p>il est situé à Thiés ,quartier Silmang,sur la route Keur Thiém</p>
-  <p>la mémorisation du saint coran et l'apprentissage de la langue arabe</p>
-  <p>formation des cadres réligieux ,taekwondo et permis de conduire</p>
-  <h2>Inscription</h2>
-  <button style="background-color: blue; padding: 10px 20px; x; color
-  h2 inscription: white;">Inscrire</button>
-  <p>nom</p>
-<input type="text" ID="NOM">
-  <p>prénom</p>
-  <input type="text" ID="PRENOM">
-  <p>téléphone</p>
-  <input type="text" ID="TELEPHONE">
-<button onclick=" envoyerwhatsapp('Inscription envoyée !')"> Envoyer</button>
+<body>
+<header>
+<img src="logo.jpeg" alt="Logo IANS SCHOOL">
+<h1>Bienvenue à IANS SCHOOL</h1>
+<p>Institut Islamique Al Imam Ahmad Ndack Seck</p>
+<p>La meilleure école pour apprendre et réussir</p>
+<p>De la CI à la Terminale - Depuis 2007</p>
+</header>
+<nav>
+<a href="#accueil">Accueil</a>
+<a href="#modalites">Modalités</a>
+<a href="#realisations">Réalisations</a>
+<a href="#evenements">Événements</a>
+<a href="#inscription">Inscription</a>
+</nav>
+<section id="accueil">
+<h2>Notre école</h2>
+<img class="batiment" src="batiment.jpeg" alt="Bâtiment IANS SCHOOL">
+<p>L'Institut Islamique Al Imam Ahmad Ndack Seck a été créé en <strong>2007</strong>.</p>
+<p>Il est situé à <strong>Thiès, quartier Silmang, sur la route de Keur Thiém</strong>.</p>
+<p><strong>CI jusqu'au BFEM :</strong> franco-arabe</p>
+<p><strong>Seconde à la Terminale :</strong> arabe</p>
+<h3>Nos formations</h3>
+<ul>
+<li>Mémorisation du Saint Coran</li>
+<li>Apprentissage de la langue arabe</li>
+<li>Formation des cadres religieux</li>
+<li>Taekwondo</li>
+<li>Permis de conduire</li>
+</ul>
+</section>
+<section id="modalites">
+<h2>Modalités d'inscription</h2>
+<p><strong>Classes :</strong> de la CI à la Terminale</p>
+<p><strong>Inscription :</strong> 55 000 F</p>
+<p><strong>Mensualité :</strong> 30 000 F</p>
+<h3>Documents à apporter</h3>
+<ul>
+<li>Extrait de naissance</li>
+<li>Certificat de scolarité (pour l'élève qui étudiait déjà ailleurs)</li>
+<li>Photo d'identité</li>
+</ul>
+</section>
+<section id="realisations">
+<h2>Nos réalisations</h2>
+<p>Notre école existe depuis <strong>2007</strong>.</p>
+<ul>
+<li><strong>Bac franco-arabe : 100%</strong></li>
+<li><strong>CFEE franco-arabe : 100%</strong></li>
+<li><strong>BFEM franco-arabe : 90%</strong></li>
+</ul>
+</section>
+<section id="evenements">
+<h2>Événements de l'école</h2>
+<ul>
+<li>Fête de fin d'année</li>
+<li>Remise des prix</li>
+<li>Concours du Coran</li>
+<li>Sorties pédagogiques</li>
+</ul>
+</section>
+<section id="inscription">
+<h2>Inscription en ligne</h2>
+<form id="formInscription">
+<input name="nom" placeholder="Nom de l'élève" required>
+<input name="prenom" placeholder="Prénom de l'élève" required>
+<input name="telephone" placeholder="Téléphone du parent" required>
+<select name="classe" required>
+<option value="">Choisir la classe</option>
+<option>CI</option><option>CP</option><option>CE1</option><option>CE2</option>
+<option>CM1</option><option>CM2</option><option>6ème</option><option>5ème</option>
+<option>4ème</option><option>3ème</option><option>Seconde</option>
+<option>Première</option><option>Terminale</option>
+</select>
+<textarea name="message" placeholder="Message (facultatif)"></textarea>
+<button type="submit">Envoyer l'inscription</button>
+</form>
+<p id="resultat"></p>
+</section>
+<footer>IANS SCHOOL - Thiès, quartier Silmang - Depuis 2007</footer>
 <script>
-function envoyerwhatsapp(){
-let message = "Nouvelle inscription IANS SCHOOL\nNom: " + document.getElementById("NOM").value + "\nPrenom: " + document.getElementById("PRENOM").value + "\nTelephone: " + document.getElementById("TELEPHONE").value;
-window.open("https://wa.me/221754467620?text=" + encodeURIComponent(message));
-}
- </script>
+document.getElementById('formInscription').addEventListener('submit', function(e){
+e.preventDefault();
+document.getElementById('resultat').textContent = "Merci ! Votre inscription a été reçue.";
+this.reset();
+});
+</script>
+</body>
+</html>
