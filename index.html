@@ -22,6 +22,14 @@ nav a{color:#0b6b3a;text-decoration:none;font-weight:600;margin-left:18px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;max-width:1050px;margin:-55px auto 0;padding:0 15px;position:relative}
 .stat{background:white;border-top:5px solid #c9a227;padding:25px;border-radius:18px;text-align:center;font-size:24px;font-weight:800;color:#0b6b3a;box-shadow:0 10px 25px rgba(0,0,0,.13)}
 .stat span{display:block;font-size:15px;color:#555;margin-top:5px}
+.stat.cliquable{cursor:pointer;border:3px solid #c9a227}
+.stat.cliquable:hover{background:#fff8e1}
+.stat .voir{color:#c9a227;font-size:14px}
+.liste-hafiz{max-width:1050px;margin:20px auto 0;padding:0 15px;display:none}
+.liste-hafiz .boite{background:white;border:2px solid #c9a227;border-radius:20px;padding:32px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
+.liste-hafiz h3{color:#0b6b3a;text-align:center;font-size:26px;margin-top:0}
+.noms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.nom{background:#f0f7f1;border-radius:14px;padding:16px;text-align:center;font-weight:700;color:#0b6b3a;font-size:17px}
 section{max-width:1050px;margin:auto;padding:55px 15px 10px}
 h2{color:#0b6b3a;text-align:center;font-size:32px;margin-bottom:8px}
 .ligne{width:80px;height:4px;background:#c9a227;border-radius:5px;margin:0 auto 28px}
@@ -74,6 +82,19 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <div class="stat">487<span>Élèves</span></div>
 <div class="stat">100%<span>Réussite au BFEM</span></div>
 <div class="stat">100%<span>Réussite au BAC</span></div>
+<div class="stat cliquable" onclick="afficherHafiz()">📖<span>Ont mémorisé le Saint Coran</span><span class="voir">Cliquez pour voir la liste ➜</span></div>
+</div>
+<div class="liste-hafiz" id="listeHafiz">
+<div class="boite">
+<h3>🏆 Ils ont mémorisé le Saint Coran</h3>
+<p style="text-align:center">Qu'Allah les bénisse et récompense leurs parents et leurs enseignants.</p>
+<div class="noms">
+<div class="nom">🏅 Exemple Nom 1</div>
+<div class="nom">🏅 Exemple Nom 2</div>
+<div class="nom">🏅 Exemple Nom 3</div>
+<div class="nom">🏅 Exemple Nom 4</div>
+</div>
+</div>
 </div>
 <section id="presentation">
 <h2>🏫 Présentation de l'école</h2><div class="ligne"></div>
@@ -146,6 +167,11 @@ Le savoir, la foi, la discipline et l'excellence
 </footer>
 <a class="whatsapp" href="https://wa.me/221779013591">💬</a>
 <script>
+function afficherHafiz(){
+let l=document.getElementById("listeHafiz");
+if(l.style.display==="block"){l.style.display="none";}
+else{l.style.display="block";l.scrollIntoView({behavior:"smooth",block:"center"});}
+}
 let details={
 coranique:"<h3>📖 Formation coranique</h3><p>C'est la première étape du parcours à l'IANS SCHOOL. Avant le franco-arabe, chaque apprenant étudie et mémorise le Saint Coran.</p><ul><li>📖 Mémorisation de <b>cinq Corans</b></li><li>🕌 Apprentissage de la lecture et de l'écriture arabe</li><li>🤲 Éducation islamique et bonnes manières</li><li>✅ Après cette étape, l'élève entre au CI (primaire franco-arabe)</li></ul>",
 primaire:"<h3>✏️ Primaire (CI au CM2)</h3><p>Le cycle primaire franco-arabe, après la formation coranique.</p><ul><li>🎒 Classes : CI, CP, CE1, CE2, CM1, CM2</li><li>📚 Français, arabe, mathématiques et éducation islamique</li><li>📖 Continuation de la révision du Coran</li><li>🏆 Examen en CM2 : <b>CFEE</b></li></ul>",
