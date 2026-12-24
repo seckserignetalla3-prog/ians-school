@@ -32,6 +32,9 @@ nav a{color:#0b6b3a;text-decoration:none;font-weight:600;margin-left:18px}
 .liste-hafiz h3{color:#0b6b3a;text-align:center;font-size:26px;margin-top:0}
 .noms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
 .nom{background:#f0f7f1;border-radius:14px;padding:16px;text-align:center;font-weight:700;color:#0b6b3a;font-size:17px}
+.annonce{max-width:1050px;margin:25px auto 0;padding:0 15px}
+.annonce .boite{background:linear-gradient(135deg,#c9a227,#a8841a);color:white;border-radius:20px;padding:26px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.18);line-height:1.8;font-size:18px}
+.annonce b{font-size:21px}
 section{max-width:1050px;margin:auto;padding:55px 15px 10px}
 h2{color:#0b6b3a;text-align:center;font-size:32px;margin-bottom:8px}
 .ligne{width:80px;height:4px;background:#c9a227;border-radius:5px;margin:0 auto 28px}
@@ -53,6 +56,10 @@ h2{color:#0b6b3a;text-align:center;font-size:32px;margin-bottom:8px}
 .detail h3{color:#0b6b3a;font-size:26px;margin-top:0}
 .detail ul{line-height:2}
 .detail .inscrire{display:inline-block;margin-top:15px;background:#25D366;color:white;padding:13px 26px;border-radius:30px;text-decoration:none;font-weight:700}
+.tarifs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tarif{background:white;border-top:6px solid #0b6b3a;padding:32px 22px;border-radius:20px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.12)}
+.tarif .prix{font-size:38px;font-weight:800;color:#0b6b3a;margin:10px}
+.tarif h3{color:#c9a227;font-size:22px;margin:5px}
 .paiements{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:25px}
 .paiement{padding:30px 22px;border-radius:20px;text-align:center;color:white;box-shadow:0 10px 25px rgba(0,0,0,.18)}
 .paiement.orange{background:linear-gradient(135deg,#ff7900,#e65100)}
@@ -61,6 +68,8 @@ h2{color:#0b6b3a;text-align:center;font-size:32px;margin-bottom:8px}
 .paiement .numero{font-size:30px;font-weight:800;letter-spacing:1px;margin:12px}
 .paiement p{line-height:1.7}
 .paiement button{background:white;color:#333;width:auto;padding:12px 24px;border-radius:30px}
+details{background:white;border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:0 6px 16px rgba(0,0,0,.08);line-height:1.8;font-size:17px}
+summary{font-weight:800;color:#0b6b3a;cursor:pointer;font-size:18px}
 .galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .galerie img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 .carte{background:white;padding:30px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
@@ -82,7 +91,7 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <body id="accueil">
 <nav>
 <div class="marque"><img src="logo.jpeg" alt="Logo"> IANS SCHOOL</div>
-<div class="liens"><a href="#presentation">Présentation</a><a href="#classes">Classes</a><a href="#espace">Espace Élève</a><a href="#paiement">Paiement</a><a href="#photos">Photos</a><a href="#inscription">Inscription</a></div>
+<div class="liens"><a href="#presentation">Présentation</a><a href="#classes">Classes</a><a href="#tarifs">Tarifs</a><a href="#espace">Espace Élève</a><a href="#paiement">Paiement</a><a href="#inscription">Inscription</a></div>
 <div class="taille"><button onclick="changerTaille(-1)">A-</button><button onclick="changerTaille(1)">A+</button></div>
 </nav>
 <div class="hero"><div>
@@ -108,6 +117,13 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <div class="nom">🏅 Exemple Nom 3</div>
 <div class="nom">🏅 Exemple Nom 4</div>
 </div>
+</div>
+</div>
+<div class="annonce">
+<div class="boite">
+📢 <b>Annonces de l'école</b><br>
+📝 Les inscriptions sont ouvertes ! Venez inscrire vos enfants.<br>
+👨‍👩‍👧 Réunion des parents <b>chaque 2 mois</b> à l'école. Votre présence est importante pour la réussite de vos enfants.
 </div>
 </div>
 <section id="presentation">
@@ -149,6 +165,14 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <div class="classe" onclick="afficher('informatique',this)"><div class="icone">💻</div><h3>Informatique</h3><p>Préparer les élèves au monde moderne.</p><p class="clique">Cliquez pour voir ➜</p></div>
 </div>
 <div class="detail" id="detail"></div>
+</section>
+<section id="tarifs">
+<h2>💰 Nos tarifs</h2><div class="ligne"></div>
+<div class="tarifs">
+<div class="tarif"><div style="font-size:42px">📝</div><h3>Inscription</h3><div class="prix">55 000 FCFA</div><p>À payer une fois à l'inscription de l'élève.</p></div>
+<div class="tarif"><div style="font-size:42px">📅</div><h3>Mensualité</h3><div class="prix">30 000 FCFA</div><p>Par mois, pour la scolarité de l'élève.</p></div>
+</div>
+<p style="text-align:center;margin-top:22px"><a class="bouton" href="#paiement">💳 Payer par Orange Money ou Wave</a></p>
 </section>
 <section id="espace">
 <h2>👨‍🎓 Espace Élève</h2><div class="ligne"></div>
@@ -194,113 +218,10 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <h2>📸 Nos événements et la vie de l'école</h2><div class="ligne"></div>
 <div class="galerie" id="galerie"><p>Chargement des photos...</p></div>
 </section>
-<section id="inscription">
-<h2>📝 Inscription en ligne</h2><div class="ligne"></div>
-<div class="carte">
-<input id="nom" placeholder="Nom de l'élève">
-<input id="prenom" placeholder="Prénom de l'élève">
-<input id="tel" placeholder="Téléphone du parent">
-<select id="classe"><option>Choisir la classe</option><option>Formation coranique</option><option>Primaire (CI à CM2)</option><option>Moyen (6ème à 3ème)</option><option>Secondaire (Seconde à Terminale)</option></select>
-<textarea id="message" placeholder="Message"></textarea>
-<button onclick="envoyer()">Envoyer l'inscription sur WhatsApp</button>
-</div>
-</section>
-<footer>
-<b>IANS SCHOOL</b> - Institut Islamique Al Imam Ahmadou Ndack Seck<br>
-📍 Quartier Silmang, Thiès<br>📞 77 901 35 91<br>
-🟠 Orange Money : 77 901 35 91 &nbsp;|&nbsp; 🔵 Wave : 77 901 35 91<br>
-Le savoir, la foi, la discipline et l'excellence
-</footer>
-<div class="barre-bas">
-<a href="#accueil"><span class="ic">🏠</span>Accueil</a>
-<a href="#classes"><span class="ic">🎓</span>Classes</a>
-<a href="#paiement"><span class="ic">💳</span>Paiement</a>
-<a href="#espace"><span class="ic">👨‍🎓</span>Élève</a>
-<a href="https://wa.me/221779013591"><span class="ic">💬</span>WhatsApp</a>
-</div>
-<script>
-let taille=17;
-function changerTaille(sens){
-taille=Math.min(24,Math.max(14,taille+sens*2));
-document.querySelectorAll(".texte,.directeur,.detail").forEach(e=>e.style.fontSize=taille+"px");
-}
-function ecouter(){
-let bouton=document.getElementById("boutonEcouter");
-if(speechSynthesis.speaking){speechSynthesis.cancel();bouton.textContent="🔊 Écouter la présentation";return;}
-let voix=new SpeechSynthesisUtterance(document.getElementById("textePresentation").innerText);
-voix.lang="fr-FR";voix.rate=0.95;
-voix.onend=function(){bouton.textContent="🔊 Écouter la présentation";};
-speechSynthesis.speak(voix);
-bouton.textContent="⏹️ Arrêter l'écoute";
-}
-function afficherHafiz(){
-let l=document.getElementById("listeHafiz");
-if(l.style.display==="block"){l.style.display="none";}
-else{l.style.display="block";l.scrollIntoView({behavior:"smooth",block:"center"});}
-}
-function copierNumero(bouton){
-navigator.clipboard.writeText("779013591");
-bouton.textContent="✅ Numéro copié !";
-setTimeout(function(){bouton.textContent="📋 Copier le numéro";},2500);
-}
-function confirmerPaiement(){
-let texte="Bonjour IANS SCHOOL, je confirme un paiement.%0A"
-+"Élève : "+document.getElementById("payNom").value+"%0A"
-+"Classe : "+document.getElementById("payClasse").value+"%0A"
-+"Motif : "+document.getElementById("payMotif").value+"%0A"
-+"Montant : "+document.getElementById("payMontant").value+" FCFA%0A"
-+"Moyen : "+document.getElementById("payMoyen").value;
-window.open("https://wa.me/221779013591?text="+texte);
-}
-let details={
-coranique:"<h3>📖 Formation coranique</h3><p>C'est la première étape du parcours à l'IANS SCHOOL. Avant le franco-arabe, chaque apprenant étudie et mémorise le Saint Coran.</p><ul><li>📖 Mémorisation de <b>cinq Corans</b></li><li>🕌 Apprentissage de la lecture et de l'écriture arabe</li><li>🤲 Éducation islamique et bonnes manières</li><li>✅ Après cette étape, l'élève entre au CI (primaire franco-arabe)</li></ul>",
-primaire:"<h3>✏️ Primaire (CI au CM2)</h3><p>Le cycle primaire franco-arabe, après la formation coranique.</p><ul><li>🎒 Classes : CI, CP, CE1, CE2, CM1, CM2</li><li>📚 Français, arabe, mathématiques et éducation islamique</li><li>📖 Continuation de la révision du Coran</li><li>🏆 Examen en CM2 : <b>CFEE</b></li></ul>",
-moyen:"<h3>📚 Moyen (6ème à 3ème)</h3><p>Le cycle moyen, avec un encadrement rigoureux.</p><ul><li>🎒 Classes : 6ème, 5ème, 4ème, 3ème</li><li>📚 Français, arabe, mathématiques, sciences, histoire-géographie, anglais</li><li>📖 Enseignements religieux</li><li>🏆 Examen en 3ème : <b>BFEM</b> (100% de réussite)</li></ul>",
-secondaire:"<h3>🎓 Secondaire (Seconde à Terminale)</h3><p>Le cycle secondaire, jusqu'au Baccalauréat.</p><ul><li>🎒 Classes : Seconde, Première, Terminale</li><li>📚 Préparation sérieuse aux examens</li><li>📖 Formation religieuse et morale</li><li>🏆 Examen en Terminale : <b>Baccalauréat</b> (100% de réussite)</li></ul>",
-taekwondo:"<h3>🥋 Taekwondo</h3><p>Le sport fait partie de la formation à l'IANS SCHOOL.</p><ul><li>💪 Développement physique des élèves</li><li>🧠 Discipline, respect et persévérance</li><li>🏅 Certains élèves atteignent la <b>ceinture noire</b></li></ul>",
-informatique:"<h3>💻 Informatique</h3><p>Préparer les élèves au monde moderne.</p><ul><li>🖥️ Découverte de l'ordinateur</li><li>⌨️ Apprentissage du clavier et des logiciels de base</li><li>🌍 Ouverture sur les nouvelles technologies</li></ul>"
-};
-function afficher(nom,caseCliquee){
-document.querySelectorAll(".classe").forEach(c=>c.classList.remove("active"));
-caseCliquee.classList.add("active");
-let d=document.getElementById("detail");
-d.style.display="block";
-d.innerHTML=details[nom]+"<a class='inscrire' href='#inscription'>📝 Inscrire mon enfant</a>";
-d.scrollIntoView({behavior:"smooth",block:"center"});
-}
-let eleves=[
-{matricule:"IANS001",code:"1234",nom:"Exemple Élève 1",classe:"CM2",coran:"3 Corans mémorisés",moyenne:"16,50 / 20",absences:"2 absences",remarque:"Élève sérieux et discipliné. Continue ainsi !"},
-{matricule:"IANS002",code:"5678",nom:"Exemple Élève 2",classe:"3ème",coran:"5 Corans mémorisés",moyenne:"15,25 / 20",absences:"0 absence",remarque:"Très bon travail, prêt pour le BFEM."}
-];
-function voirDossier(){
-let m=document.getElementById("matricule").value.trim().toUpperCase();
-let c=document.getElementById("code").value.trim();
-let e=eleves.find(x=>x.matricule===m && x.code===c);
-let d=document.getElementById("dossier");d.style.display="block";
-if(!e){d.innerHTML="<p style='color:red;text-align:center'><b>Matricule ou code incorrect.</b> Vérifiez et réessayez.</p>";return;}
-d.innerHTML="<h3>👨‍🎓 "+e.nom+"</h3><p>Matricule : <b>"+e.matricule+"</b></p>"
-+"<div class='grille'>"
-+"<div class='info'><b>🎓 Classe</b><br>"+e.classe+"</div>"
-+"<div class='info'><b>📖 Niveau de Coran</b><br>"+e.coran+"</div>"
-+"<div class='info'><b>📊 Moyenne</b><br>"+e.moyenne+"</div>"
-+"<div class='info'><b>📅 Absences</b><br>"+e.absences+"</div>"
-+"</div><p style='margin-top:15px'><b>💬 Remarque de l'école :</b> "+e.remarque+"</p>";
-}
-fetch("https://api.github.com/repos/seckserignetalla3-prog/ians-school/contents/")
-.then(r=>r.json()).then(fichiers=>{
-let g=document.getElementById("galerie");g.innerHTML="";
-fichiers.filter(f=>f.name.startsWith("WhatsApp")).forEach(f=>{
-let img=document.createElement("img");img.src=f.download_url;g.appendChild(img);});
-});
-function envoyer(){
-let texte="Bonjour IANS SCHOOL, je veux inscrire mon enfant.%0A"
-+"Nom : "+document.getElementById("nom").value+"%0A"
-+"Prénom : "+document.getElementById("prenom").value+"%0A"
-+"Téléphone du parent : "+document.getElementById("tel").value+"%0A"
-+"Classe : "+document.getElementById("classe").value+"%0A"
-+"Message : "+document.getElementById("message").value;
-window.open("https://wa.me/221779013591?text="+texte);
-}
-</script>
-</body>
-</html>
+<section id="faq">
+<h2>❓ Questions fréquentes des parents</h2><div class="ligne"></div>
+<details><summary>👶 À quel âge mon enfant peut-il commencer ?</summary><p>Les enfants commencent entre <b>7 et 12 ans</b>, par la formation coranique.</p></details>
+<details><summary>📄 Quels documents faut-il pour l'inscription ?</summary><p>Il faut : un <b>extrait de naissance</b>, <b>1 photo d'identité</b> et un <b>certificat de scolarité</b>.</p></details>
+<details><summary>💰 Combien coûte la scolarité ?</summary><p>L'inscription est de <b>55 000 FCFA</b> et la mensualité de <b>30 000 FCFA par mois</b>.</p></details>
+<details><summary>💳 Comment payer ?</summary><p>Vous pouvez payer par <b>Orange Money</b> ou <b>Wave</b> au <b>77 901 35 91</b>, ou directement à l'école. Après le paiement, confirmez dans la partie Paiement du site.</p></details>
+<details>
