@@ -7,11 +7,12 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f4f7f4;color:#1c2b21}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f4f7f4;color:#1c2b21;padding-bottom:78px}
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:space-between;padding:8px 20px;box-shadow:0 2px 15px rgba(0,0,0,.12)}
 nav .marque{display:flex;align-items:center;gap:12px;font-weight:800;color:#0b6b3a;font-size:20px}
 nav img{width:52px;height:52px;object-fit:contain}
 nav a{color:#0b6b3a;text-decoration:none;font-weight:600;margin-left:18px}
+.taille button{width:auto;padding:8px 14px;border-radius:20px;background:#0b6b3a;font-size:16px;margin-left:6px}
 .hero{min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;color:white;background:linear-gradient(rgba(4,60,32,.72),rgba(4,60,32,.55)),url('batiment.jpeg') center/cover}
 .hero h1{font-size:clamp(38px,7vw,72px);margin:10px;letter-spacing:2px}
 .hero p{font-size:clamp(16px,3vw,24px);margin:6px}
@@ -19,6 +20,7 @@ nav a{color:#0b6b3a;text-decoration:none;font-weight:600;margin-left:18px}
 .boutons{margin-top:25px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
 .bouton{background:#c9a227;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:700}
 .bouton.vert{background:#25D366}
+.bouton.bleu{background:#1a73e8}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;max-width:1050px;margin:-55px auto 0;padding:0 15px;position:relative}
 .stat{background:white;border-top:5px solid #c9a227;padding:25px;border-radius:18px;text-align:center;font-size:24px;font-weight:800;color:#0b6b3a;box-shadow:0 10px 25px rgba(0,0,0,.13)}
 .stat span{display:block;font-size:15px;color:#555;margin-top:5px}
@@ -35,6 +37,7 @@ h2{color:#0b6b3a;text-align:center;font-size:32px;margin-bottom:8px}
 .ligne{width:80px;height:4px;background:#c9a227;border-radius:5px;margin:0 auto 28px}
 .texte{background:white;padding:32px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.09);line-height:1.9;text-align:justify;font-size:17px}
 .slogan2{text-align:center;color:#0b6b3a;font-weight:800;font-size:19px}
+.ecouter{display:block;margin:0 auto 20px;width:auto;padding:14px 30px;border-radius:30px;background:#c9a227}
 .directeur{display:flex;gap:30px;align-items:center;background:white;padding:32px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.09);line-height:1.9;font-size:17px}
 .directeur img{width:240px;height:300px;object-fit:cover;border-radius:18px;border:4px solid #c9a227}
 .directeur h3{color:#0b6b3a;font-size:24px;margin-bottom:2px}
@@ -50,6 +53,14 @@ h2{color:#0b6b3a;text-align:center;font-size:32px;margin-bottom:8px}
 .detail h3{color:#0b6b3a;font-size:26px;margin-top:0}
 .detail ul{line-height:2}
 .detail .inscrire{display:inline-block;margin-top:15px;background:#25D366;color:white;padding:13px 26px;border-radius:30px;text-decoration:none;font-weight:700}
+.paiements{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:25px}
+.paiement{padding:30px 22px;border-radius:20px;text-align:center;color:white;box-shadow:0 10px 25px rgba(0,0,0,.18)}
+.paiement.orange{background:linear-gradient(135deg,#ff7900,#e65100)}
+.paiement.wave{background:linear-gradient(135deg,#1dc8f2,#0a7ea4)}
+.paiement h3{font-size:26px;margin:5px}
+.paiement .numero{font-size:30px;font-weight:800;letter-spacing:1px;margin:12px}
+.paiement p{line-height:1.7}
+.paiement button{background:white;color:#333;width:auto;padding:12px 24px;border-radius:30px}
 .galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .galerie img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 .carte{background:white;padding:30px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
@@ -62,20 +73,23 @@ button.chercher{background:#0b6b3a}
 .info{background:white;padding:16px;border-radius:14px}
 .info b{color:#0b6b3a}
 footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align:center;padding:35px 15px;line-height:1.9;margin-top:55px}
-.whatsapp{position:fixed;right:20px;bottom:20px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:20}
+.barre-bas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:white;display:flex;box-shadow:0 -3px 18px rgba(0,0,0,.18);padding:6px 0}
+.barre-bas a{flex:1;text-align:center;text-decoration:none;color:#0b6b3a;font-size:12px;font-weight:700}
+.barre-bas .ic{display:block;font-size:24px}
 @media(max-width:700px){nav .liens{display:none}.directeur{flex-direction:column;text-align:center}}
 </style>
 </head>
-<body>
+<body id="accueil">
 <nav>
 <div class="marque"><img src="logo.jpeg" alt="Logo"> IANS SCHOOL</div>
-<div class="liens"><a href="#presentation">Présentation</a><a href="#classes">Classes</a><a href="#espace">Espace Élève</a><a href="#photos">Photos</a><a href="#inscription">Inscription</a></div>
+<div class="liens"><a href="#presentation">Présentation</a><a href="#classes">Classes</a><a href="#espace">Espace Élève</a><a href="#paiement">Paiement</a><a href="#photos">Photos</a><a href="#inscription">Inscription</a></div>
+<div class="taille"><button onclick="changerTaille(-1)">A-</button><button onclick="changerTaille(1)">A+</button></div>
 </nav>
 <div class="hero"><div>
 <p>Bienvenue à l'</p><h1>IANS SCHOOL</h1>
 <p>Institut Islamique Al Imam Ahmadou Ndack Seck</p>
 <p class="slogan">Le savoir, la foi, la discipline et l'excellence</p>
-<div class="boutons"><a class="bouton" href="#inscription">📝 S'inscrire</a><a class="bouton vert" href="https://wa.me/221779013591">💬 WhatsApp</a></div>
+<div class="boutons"><a class="bouton" href="#inscription">📝 S'inscrire</a><a class="bouton" href="#paiement">💳 Payer</a><a class="bouton bleu" href="https://www.google.com/maps/search/?api=1&query=Institut+Islamique+Al+Imam+Ahmadou+Ndack+Seck+Silmang+Thies" target="_blank">📍 Itinéraire</a><a class="bouton vert" href="https://wa.me/221779013591">💬 WhatsApp</a></div>
 </div></div>
 <div class="stats">
 <div class="stat">2007<span>Année de création</span></div>
@@ -98,7 +112,8 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 </div>
 <section id="presentation">
 <h2>🏫 Présentation de l'école</h2><div class="ligne"></div>
-<div class="texte">
+<button class="ecouter" id="boutonEcouter" onclick="ecouter()">🔊 Écouter la présentation</button>
+<div class="texte" id="textePresentation">
 <p>Créé en 2007, l'Institut Islamique Al Imam Ahmadou Ndack Seck est un établissement d'enseignement et de formation qui accueille chaque année des centaines d'apprenants. Depuis sa création, il s'engage à offrir une éducation de qualité fondée sur la transmission du savoir, la discipline, les valeurs islamiques et l'excellence.</p>
 <p>L'une des particularités de notre établissement réside dans l'importance accordée à l'apprentissage et à la mémorisation du Saint Coran. Avant d'intégrer le cycle franco-arabe, les apprenants suivent une formation coranique durant laquelle ils étudient et mémorisent cinq Corans. Cette étape fondamentale constitue la base de leur parcours éducatif et spirituel.</p>
 <p>Après cette formation coranique, les apprenants poursuivent leur cursus dans le système franco-arabe, du Cours d'Initiation (CI) à la Terminale, en passant par toutes les classes du primaire, du moyen et du secondaire. Cette formation leur permet de concilier les enseignements religieux et les enseignements généraux.</p>
@@ -145,6 +160,36 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <div class="dossier" id="dossier"></div>
 </div>
 </section>
+<section id="paiement">
+<h2>💳 Paiement Orange Money et Wave</h2><div class="ligne"></div>
+<p style="text-align:center">Chers parents, vous pouvez payer l'inscription et les mensualités depuis votre téléphone, sans vous déplacer.</p>
+<div class="paiements">
+<div class="paiement orange">
+<div style="font-size:45px">🟠</div>
+<h3>Orange Money</h3>
+<p>Composez <b>#144#</b> ou ouvrez l'application Orange Money, choisissez <b>Transfert d'argent</b>, puis envoyez au numéro de l'école :</p>
+<div class="numero">77 901 35 91</div>
+<button onclick="copierNumero(this)">📋 Copier le numéro</button>
+</div>
+<div class="paiement wave">
+<div style="font-size:45px">🔵</div>
+<h3>Wave</h3>
+<p>Ouvrez l'application <b>Wave</b>, choisissez <b>Envoyer</b>, puis envoyez au numéro de l'école :</p>
+<div class="numero">77 901 35 91</div>
+<button onclick="copierNumero(this)">📋 Copier le numéro</button>
+</div>
+</div>
+<div class="carte">
+<h3 style="color:#0b6b3a;text-align:center">✅ Après le paiement, confirmez ici</h3>
+<p style="text-align:center">Remplissez ce petit formulaire, il enverra la confirmation à l'école sur WhatsApp. Gardez votre reçu ou capture d'écran.</p>
+<input id="payNom" placeholder="Nom et prénom de l'élève">
+<input id="payClasse" placeholder="Classe de l'élève (exemple : CM2)">
+<select id="payMotif"><option>Motif du paiement</option><option>Inscription</option><option>Mensualité</option><option>Tenue / Uniforme</option><option>Transport</option><option>Autre</option></select>
+<input id="payMontant" type="number" placeholder="Montant payé (en FCFA)">
+<select id="payMoyen"><option>Moyen de paiement</option><option>Orange Money</option><option>Wave</option></select>
+<button onclick="confirmerPaiement()">Envoyer la confirmation sur WhatsApp</button>
+</div>
+</section>
 <section id="photos">
 <h2>📸 Nos événements et la vie de l'école</h2><div class="ligne"></div>
 <div class="galerie" id="galerie"><p>Chargement des photos...</p></div>
@@ -163,14 +208,49 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <footer>
 <b>IANS SCHOOL</b> - Institut Islamique Al Imam Ahmadou Ndack Seck<br>
 📍 Quartier Silmang, Thiès<br>📞 77 901 35 91<br>
+🟠 Orange Money : 77 901 35 91 &nbsp;|&nbsp; 🔵 Wave : 77 901 35 91<br>
 Le savoir, la foi, la discipline et l'excellence
 </footer>
-<a class="whatsapp" href="https://wa.me/221779013591">💬</a>
+<div class="barre-bas">
+<a href="#accueil"><span class="ic">🏠</span>Accueil</a>
+<a href="#classes"><span class="ic">🎓</span>Classes</a>
+<a href="#paiement"><span class="ic">💳</span>Paiement</a>
+<a href="#espace"><span class="ic">👨‍🎓</span>Élève</a>
+<a href="https://wa.me/221779013591"><span class="ic">💬</span>WhatsApp</a>
+</div>
 <script>
+let taille=17;
+function changerTaille(sens){
+taille=Math.min(24,Math.max(14,taille+sens*2));
+document.querySelectorAll(".texte,.directeur,.detail").forEach(e=>e.style.fontSize=taille+"px");
+}
+function ecouter(){
+let bouton=document.getElementById("boutonEcouter");
+if(speechSynthesis.speaking){speechSynthesis.cancel();bouton.textContent="🔊 Écouter la présentation";return;}
+let voix=new SpeechSynthesisUtterance(document.getElementById("textePresentation").innerText);
+voix.lang="fr-FR";voix.rate=0.95;
+voix.onend=function(){bouton.textContent="🔊 Écouter la présentation";};
+speechSynthesis.speak(voix);
+bouton.textContent="⏹️ Arrêter l'écoute";
+}
 function afficherHafiz(){
 let l=document.getElementById("listeHafiz");
 if(l.style.display==="block"){l.style.display="none";}
 else{l.style.display="block";l.scrollIntoView({behavior:"smooth",block:"center"});}
+}
+function copierNumero(bouton){
+navigator.clipboard.writeText("779013591");
+bouton.textContent="✅ Numéro copié !";
+setTimeout(function(){bouton.textContent="📋 Copier le numéro";},2500);
+}
+function confirmerPaiement(){
+let texte="Bonjour IANS SCHOOL, je confirme un paiement.%0A"
++"Élève : "+document.getElementById("payNom").value+"%0A"
++"Classe : "+document.getElementById("payClasse").value+"%0A"
++"Motif : "+document.getElementById("payMotif").value+"%0A"
++"Montant : "+document.getElementById("payMontant").value+" FCFA%0A"
++"Moyen : "+document.getElementById("payMoyen").value;
+window.open("https://wa.me/221779013591?text="+texte);
 }
 let details={
 coranique:"<h3>📖 Formation coranique</h3><p>C'est la première étape du parcours à l'IANS SCHOOL. Avant le franco-arabe, chaque apprenant étudie et mémorise le Saint Coran.</p><ul><li>📖 Mémorisation de <b>cinq Corans</b></li><li>🕌 Apprentissage de la lecture et de l'écriture arabe</li><li>🤲 Éducation islamique et bonnes manières</li><li>✅ Après cette étape, l'élève entre au CI (primaire franco-arabe)</li></ul>",
