@@ -12,7 +12,6 @@ nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);display:fl
 nav .marque{display:flex;align-items:center;gap:12px;font-weight:800;color:#0b6b3a;font-size:20px}
 nav img{width:52px;height:52px;object-fit:contain}
 nav a{color:#0b6b3a;text-decoration:none;font-weight:600;margin-left:18px}
-nav a:hover{color:#c9a227}
 .hero{position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;color:white;background:linear-gradient(rgba(4,60,32,.72),rgba(4,60,32,.55)),url('batiment.jpeg') center/cover}
 .hero h1{font-size:clamp(38px,7vw,72px);margin:10px;letter-spacing:2px}
 .hero p{font-size:clamp(16px,3vw,24px);margin:6px}
@@ -34,39 +33,40 @@ h2{color:#0b6b3a;text-align:center;font-size:32px;margin-bottom:8px}
 .classe .icone{font-size:42px}
 .classe h3{color:#0b6b3a}
 .galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.galerie img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.15);transition:.3s}
-.galerie img:hover{transform:scale(1.03)}
+.galerie img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 .carte{background:white;padding:30px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
 input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1.5px solid #cfd8d1;border-radius:12px;font-size:16px}
 button{width:100%;padding:16px;background:#25D366;color:white;border:0;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer}
+button.chercher{background:#0b6b3a}
+.dossier{margin-top:25px;background:#f0f7f1;border:2px solid #0b6b3a;border-radius:18px;padding:25px;display:none}
+.dossier h3{color:#0b6b3a;font-size:24px;margin:5px 0}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:15px}
+.info{background:white;padding:16px;border-radius:14px}
+.info b{color:#0b6b3a}
 footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align:center;padding:35px 15px;line-height:1.9;margin-top:55px}
 .whatsapp{position:fixed;right:20px;bottom:20px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:20}
-.reveler{opacity:0;transform:translateY(25px);transition:.7s}
-.reveler.visible{opacity:1;transform:none}
 @media(max-width:650px){nav .liens{display:none}}
 </style>
 </head>
 <body>
 <nav>
 <div class="marque"><img src="logo.jpeg" alt="Logo"> IANS SCHOOL</div>
-<div class="liens"><a href="#presentation">Présentation</a><a href="#classes">Classes</a><a href="#photos">Photos</a><a href="#inscription">Inscription</a></div>
+<div class="liens"><a href="#presentation">Présentation</a><a href="#classes">Classes</a><a href="#espace">Espace Élève</a><a href="#photos">Photos</a><a href="#inscription">Inscription</a></div>
 </nav>
-<div class="hero">
-<div>
-<p>Bienvenue à l'</p>
-<h1>IANS SCHOOL</h1>
+<div class="hero"><div>
+<p>Bienvenue à l'</p><h1>IANS SCHOOL</h1>
 <p>Institut Islamique Al Imam Ahmadou Ndack Seck</p>
 <p class="slogan">Le savoir, la foi, la discipline et l'excellence</p>
 <div class="boutons"><a class="bouton" href="#inscription">📝 S'inscrire</a><a class="bouton vert" href="https://wa.me/221779013591">💬 WhatsApp</a></div>
-</div>
-</div>
+</div></div>
 <div class="stats">
 <div class="stat">2007<span>Année de création</span></div>
+<div class="stat">487<span>Élèves</span></div>
 <div class="stat">100%<span>Réussite au BFEM</span></div>
 <div class="stat">100%<span>Réussite au BAC</span></div>
 <div class="stat">5<span>Corans mémorisés</span></div>
 </div>
-<section id="presentation" class="reveler">
+<section id="presentation">
 <h2>🏫 Présentation de l'école</h2><div class="ligne"></div>
 <div class="texte">
 <p>Créé en 2007, l'Institut Islamique Al Imam Ahmadou Ndack Seck est un établissement d'enseignement et de formation qui accueille chaque année des centaines d'apprenants. Depuis sa création, il s'engage à offrir une éducation de qualité fondée sur la transmission du savoir, la discipline, les valeurs islamiques et l'excellence.</p>
@@ -78,22 +78,32 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <p class="slogan2">Institut Islamique Al Imam Ahmadou Ndack Seck : le savoir, la foi, la discipline et l'excellence.</p>
 </div>
 </section>
-<section id="classes" class="reveler">
+<section id="classes">
 <h2>🎓 Nos classes et niveaux</h2><div class="ligne"></div>
 <div class="classes">
-<div class="classe"><div class="icone">📖</div><h3>Formation coranique</h3><p>Apprentissage et mémorisation de cinq Corans, base du parcours éducatif et spirituel.</p></div>
+<div class="classe"><div class="icone">📖</div><h3>Formation coranique</h3><p>Apprentissage et mémorisation de cinq Corans.</p></div>
 <div class="classe"><div class="icone">✏️</div><h3>Primaire</h3><p>Du CI au CM2<br><b>Examen : CFEE</b></p></div>
 <div class="classe"><div class="icone">📚</div><h3>Moyen</h3><p>De la 6ème à la 3ème<br><b>Examen : BFEM</b></p></div>
 <div class="classe"><div class="icone">🎓</div><h3>Secondaire</h3><p>De la Seconde à la Terminale<br><b>Examen : Baccalauréat</b></p></div>
 <div class="classe"><div class="icone">🥋</div><h3>Taekwondo</h3><p>Discipline, persévérance, jusqu'à la ceinture noire.</p></div>
-<div class="classe"><div class="icone">💻</div><h3>Informatique</h3><p>Une salle informatique pour préparer les élèves au monde moderne.</p></div>
+<div class="classe"><div class="icone">💻</div><h3>Informatique</h3><p>Préparer les élèves au monde moderne.</p></div>
 </div>
 </section>
-<section id="photos" class="reveler">
+<section id="espace">
+<h2>👨‍🎓 Espace Élève</h2><div class="ligne"></div>
+<div class="carte">
+<p style="text-align:center">Parent, entrez le matricule et le code secret de votre enfant pour voir son dossier.</p>
+<input id="matricule" placeholder="Matricule (exemple : IANS001)">
+<input id="code" type="password" placeholder="Code secret">
+<button class="chercher" onclick="voirDossier()">Voir le dossier de mon enfant</button>
+<div class="dossier" id="dossier"></div>
+</div>
+</section>
+<section id="photos">
 <h2>📸 Nos événements et la vie de l'école</h2><div class="ligne"></div>
 <div class="galerie" id="galerie"><p>Chargement des photos...</p></div>
 </section>
-<section id="inscription" class="reveler">
+<section id="inscription">
 <h2>📝 Inscription en ligne</h2><div class="ligne"></div>
 <div class="carte">
 <input id="nom" placeholder="Nom de l'élève">
@@ -106,19 +116,34 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 </section>
 <footer>
 <b>IANS SCHOOL</b> - Institut Islamique Al Imam Ahmadou Ndack Seck<br>
-📍 Quartier Silmang, Thiès<br>
-📞 77 901 35 91<br>
+📍 Quartier Silmang, Thiès<br>📞 77 901 35 91<br>
 Le savoir, la foi, la discipline et l'excellence
 </footer>
-<a class="whatsapp" href="https://wa.me/221779013591" title="WhatsApp">💬</a>
+<a class="whatsapp" href="https://wa.me/221779013591">💬</a>
 <script>
+let eleves=[
+{matricule:"IANS001",code:"1234",nom:"Exemple Élève 1",classe:"CM2",coran:"3 Corans mémorisés",moyenne:"16,50 / 20",absences:"2 absences",remarque:"Élève sérieux et discipliné. Continue ainsi !"},
+{matricule:"IANS002",code:"5678",nom:"Exemple Élève 2",classe:"3ème",coran:"5 Corans mémorisés",moyenne:"15,25 / 20",absences:"0 absence",remarque:"Très bon travail, prêt pour le BFEM."}
+];
+function voirDossier(){
+let m=document.getElementById("matricule").value.trim().toUpperCase();
+let c=document.getElementById("code").value.trim();
+let e=eleves.find(x=>x.matricule===m && x.code===c);
+let d=document.getElementById("dossier");d.style.display="block";
+if(!e){d.innerHTML="<p style='color:red;text-align:center'><b>Matricule ou code incorrect.</b> Vérifiez et réessayez.</p>";return;}
+d.innerHTML="<h3>👨‍🎓 "+e.nom+"</h3><p>Matricule : <b>"+e.matricule+"</b></p>"
++"<div class='grille'>"
++"<div class='info'><b>🎓 Classe</b><br>"+e.classe+"</div>"
++"<div class='info'><b>📖 Niveau de Coran</b><br>"+e.coran+"</div>"
++"<div class='info'><b>📊 Moyenne</b><br>"+e.moyenne+"</div>"
++"<div class='info'><b>📅 Absences</b><br>"+e.absences+"</div>"
++"</div><p style='margin-top:15px'><b>💬 Remarque de l'école :</b> "+e.remarque+"</p>";
+}
 fetch("https://api.github.com/repos/seckserignetalla3-prog/ians-school/contents/")
-.then(r=>r.json())
-.then(fichiers=>{
+.then(r=>r.json()).then(fichiers=>{
 let g=document.getElementById("galerie");g.innerHTML="";
 fichiers.filter(f=>f.name.startsWith("WhatsApp")).forEach(f=>{
-let img=document.createElement("img");img.src=f.download_url;img.alt="Événement IANS SCHOOL";g.appendChild(img);
-});
+let img=document.createElement("img");img.src=f.download_url;g.appendChild(img);});
 });
 function envoyer(){
 let texte="Bonjour IANS SCHOOL, je veux inscrire mon enfant.%0A"
@@ -129,8 +154,6 @@ let texte="Bonjour IANS SCHOOL, je veux inscrire mon enfant.%0A"
 +"Message : "+document.getElementById("message").value;
 window.open("https://wa.me/221779013591?text="+texte);
 }
-let observateur=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}));
-document.querySelectorAll(".reveler").forEach(el=>observateur.observe(el));
 </script>
 </body>
 </html>
