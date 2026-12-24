@@ -12,7 +12,7 @@ nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);display:fl
 nav .marque{display:flex;align-items:center;gap:12px;font-weight:800;color:#0b6b3a;font-size:20px}
 nav img{width:52px;height:52px;object-fit:contain}
 nav a{color:#0b6b3a;text-decoration:none;font-weight:600;margin-left:18px}
-.hero{position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;color:white;background:linear-gradient(rgba(4,60,32,.72),rgba(4,60,32,.55)),url('batiment.jpeg') center/cover}
+.hero{min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;color:white;background:linear-gradient(rgba(4,60,32,.72),rgba(4,60,32,.55)),url('batiment.jpeg') center/cover}
 .hero h1{font-size:clamp(38px,7vw,72px);margin:10px;letter-spacing:2px}
 .hero p{font-size:clamp(16px,3vw,24px);margin:6px}
 .hero .slogan{color:#f2d06b;font-weight:700}
@@ -25,11 +25,17 @@ nav a{color:#0b6b3a;text-decoration:none;font-weight:600;margin-left:18px}
 section{max-width:1050px;margin:auto;padding:55px 15px 10px}
 h2{color:#0b6b3a;text-align:center;font-size:32px;margin-bottom:8px}
 .ligne{width:80px;height:4px;background:#c9a227;border-radius:5px;margin:0 auto 28px}
+.annonces{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.annonce{background:#fff8e1;border-left:6px solid #c9a227;padding:22px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.09);line-height:1.7}
+.annonce h3{color:#0b6b3a;margin-top:0}
 .texte{background:white;padding:32px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.09);line-height:1.9;text-align:justify;font-size:17px}
 .slogan2{text-align:center;color:#0b6b3a;font-weight:800;font-size:19px}
+.directeur{display:flex;gap:30px;align-items:center;background:white;padding:32px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.09);line-height:1.9;font-size:17px}
+.directeur img{width:240px;height:300px;object-fit:cover;border-radius:18px;border:4px solid #c9a227}
+.directeur h3{color:#0b6b3a;font-size:24px;margin-bottom:2px}
+.directeur .fonction{color:#c9a227;font-weight:700;margin-top:0}
 .classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.classe{background:white;padding:28px 20px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.09);text-align:center;transition:.3s}
-.classe:hover{transform:translateY(-7px)}
+.classe{background:white;padding:28px 20px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.09);text-align:center}
 .classe .icone{font-size:42px}
 .classe h3{color:#0b6b3a}
 .galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -45,13 +51,13 @@ button.chercher{background:#0b6b3a}
 .info b{color:#0b6b3a}
 footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align:center;padding:35px 15px;line-height:1.9;margin-top:55px}
 .whatsapp{position:fixed;right:20px;bottom:20px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:20}
-@media(max-width:650px){nav .liens{display:none}}
+@media(max-width:700px){nav .liens{display:none}.directeur{flex-direction:column;text-align:center}}
 </style>
 </head>
 <body>
 <nav>
 <div class="marque"><img src="logo.jpeg" alt="Logo"> IANS SCHOOL</div>
-<div class="liens"><a href="#presentation">Présentation</a><a href="#classes">Classes</a><a href="#espace">Espace Élève</a><a href="#photos">Photos</a><a href="#inscription">Inscription</a></div>
+<div class="liens"><a href="#annonces">Annonces</a><a href="#presentation">Présentation</a><a href="#classes">Classes</a><a href="#espace">Espace Élève</a><a href="#inscription">Inscription</a></div>
 </nav>
 <div class="hero"><div>
 <p>Bienvenue à l'</p><h1>IANS SCHOOL</h1>
@@ -66,6 +72,14 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <div class="stat">100%<span>Réussite au BAC</span></div>
 <div class="stat">5<span>Corans mémorisés</span></div>
 </div>
+<section id="annonces">
+<h2>📢 Annonces</h2><div class="ligne"></div>
+<div class="annonces">
+<div class="annonce"><h3>🌙 Vacances de Tabaski</h3><p>Les élèves sont en vacances pour un mois pendant la période de la Tabaski. La date de la rentrée sera communiquée prochainement.</p></div>
+<div class="annonce"><h3>📝 Inscriptions ouvertes</h3><p>Les inscriptions sont ouvertes pour la formation coranique, le primaire, le moyen et le secondaire. Inscrivez votre enfant en ligne ou contactez-nous au 77 901 35 91.</p></div>
+<div class="annonce"><h3>🏆 Félicitations</h3><p>Félicitations à nos élèves pour leurs excellents résultats au CFEE, au BFEM et au Baccalauréat.</p></div>
+</div>
+</section>
 <section id="presentation">
 <h2>🏫 Présentation de l'école</h2><div class="ligne"></div>
 <div class="texte">
@@ -76,6 +90,20 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <p>Au-delà de la formation académique et religieuse, notre établissement accorde également une importance particulière au développement physique et moral des élèves. À travers la pratique du taekwondo, il forme des sportifs disciplinés et persévérants, dont certains atteignent le niveau de la ceinture noire.</p>
 <p>Depuis près de 19 ans, l'Institut Islamique Al Imam Ahmadou Ndack Seck poursuit ainsi sa mission : former des générations instruites, pieuses, disciplinées, responsables et capables de contribuer au développement de la société.</p>
 <p class="slogan2">Institut Islamique Al Imam Ahmadou Ndack Seck : le savoir, la foi, la discipline et l'excellence.</p>
+</div>
+</section>
+<section id="directeur">
+<h2>🎙️ Le mot du directeur</h2><div class="ligne"></div>
+<div class="directeur">
+<img src="WhatsApp Image 2026-12-24 at 14.50.41.jpeg" alt="Le directeur">
+<div>
+<h3>Oustaz Ahmadou Moukhtar Diop</h3>
+<p class="fonction">Directeur de l'Institut</p>
+<p>Assalamou aleykoum, chers parents.</p>
+<p>Bienvenue à l'Institut Islamique Al Imam Ahmadou Ndack Seck. Depuis 2007, notre mission est de former des enfants instruits, pieux et disciplinés, en commençant par l'apprentissage et la mémorisation du Saint Coran, puis en poursuivant dans le système franco-arabe jusqu'à la Terminale.</p>
+<p>Avec votre confiance et le travail de nos enseignants, nos élèves réussissent chaque année au CFEE, au BFEM et au Baccalauréat. Ensemble, préparons l'avenir de vos enfants dans la foi et l'excellence.</p>
+<p><b>Qu'Allah bénisse nos élèves et leurs familles.</b></p>
+</div>
 </div>
 </section>
 <section id="classes">
