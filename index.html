@@ -3,107 +3,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IANS SCHOOL - Inscription</title>
+<title>IANS SCHOOL - Thiès</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6f4;color:#222}
-header{background:#0b6b3a;color:white;text-align:center;padding:20px}
-header img{width:110px;border-radius:50%}
-nav{background:#084d29;text-align:center;padding:12px}
+body{font-family:Arial,sans-serif;margin:0;background:#f4f7f5;color:#222}
+header{background:#075e3a;color:white;text-align:center;padding:35px 15px}
+nav{background:#0a7a4b;text-align:center;padding:12px}
 nav a{color:white;margin:0 10px;text-decoration:none;font-weight:bold}
-section{background:white;margin:20px auto;padding:20px;max-width:800px;border-radius:12px}
-h2{color:#0b6b3a}
-img.batiment{width:100%;border-radius:12px}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{background:#0b6b3a;color:white;border:0;padding:14px;width:100%;border-radius:8px;font-size:16px}
-footer{text-align:center;padding:20px;color:#555}
+section{background:white;margin:18px auto;padding:22px;max-width:900px;border-radius:12px}
+h2{color:#075e3a}
+.prix{font-size:28px;color:#075e3a;font-weight:bold}
+.resultats{display:flex;gap:12px;flex-wrap:wrap}
+.carte{flex:1;min-width:150px;background:#e8f5ee;text-align:center;padding:20px;border-radius:12px}
+.carte b{font-size:34px;color:#075e3a}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;background:#075e3a;color:white;border:0;padding:15px;border-radius:8px;font-size:17px;font-weight:bold}
+.whatsapp{position:fixed;right:16px;bottom:16px;background:#25d366;color:white;padding:15px 20px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 3px 10px #999}
+.appeler{display:block;text-align:center;background:#075e3a;color:white;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold}
+footer{text-align:center;padding:25px;color:#555}
 </style>
 </head>
 <body>
 <header>
-<img src="logo.jpeg" alt="Logo IANS SCHOOL">
 <h1>Bienvenue à IANS SCHOOL</h1>
-<p>Institut Islamique Al Imam Ahmad Ndack Seck</p>
-<p>La meilleure école pour apprendre et réussir</p>
-<p>De la CI à la Terminale - Depuis 2007</p>
+<p>Thiès, quartier Nimzatt, sur la route de Keur Thiem</p>
+<p>De la 6e à la Terminale - Depuis 2007</p>
 </header>
 <nav>
-<a href="#accueil">Accueil</a>
-<a href="#modalites">Modalités</a>
-<a href="#realisations">Réalisations</a>
-<a href="#evenements">Événements</a>
-<a href="#inscription">Inscription</a>
+<a href="#ecole">Accueil</a><a href="#modalites">Modalités</a><a href="#resultats">Résultats</a><a href="#evenements">Événements</a><a href="#inscription">Inscription</a>
 </nav>
-<section id="accueil">
+
+<section id="ecole">
 <h2>Notre école</h2>
-<img class="batiment" src="batiment.jpeg" alt="Bâtiment IANS SCHOOL">
-<p>L'Institut Islamique Al Imam Ahmad Ndack Seck a été créé en <strong>2007</strong>.</p>
-<p>Il est situé à <strong>Thiès, quartier Silmang, sur la route de Keur Thiém</strong>.</p>
-<p><strong>CI jusqu'au BFEM :</strong> franco-arabe</p>
-<p><strong>Seconde à la Terminale :</strong> arabe</p>
-<h3>Nos formations</h3>
-<ul>
-<li>Mémorisation du Saint Coran</li>
-<li>Apprentissage de la langue arabe</li>
-<li>Formation des cadres religieux</li>
-<li>Taekwondo</li>
-<li>Permis de conduire</li>
-</ul>
+<p>IANS SCHOOL accompagne les élèves de la 6e à la Terminale avec un encadrement sérieux, des enseignants expérimentés et un suivi régulier des parents.</p>
+<a class="appeler" href="tel:+221779013591">📞 Appeler l'école : 77 901 35 91</a>
 </section>
+
 <section id="modalites">
 <h2>Modalités d'inscription</h2>
-<p><strong>Classes :</strong> de la CI à la Terminale</p>
-<p><strong>Inscription :</strong> 55 000 F</p>
-<p><strong>Mensualité :</strong> 30 000 F</p>
+<p>Classes : de la 6e à la Terminale</p>
+<p>Inscription : <span class="prix">55 000 F</span></p>
+<p>Mensualité : 10 000 F</p>
 <h3>Documents à apporter</h3>
-<ul>
-<li>Extrait de naissance</li>
-<li>Certificat de scolarité (pour l'élève qui étudiait déjà ailleurs)</li>
-<li>Photo d'identité</li>
-</ul>
+<ul><li>Extrait de naissance</li><li>Bulletin de l'année précédente</li><li>Photo d'identité</li></ul>
 </section>
-<section id="realisations">
-<h2>Nos réalisations</h2>
-<p>Notre école existe depuis <strong>2007</strong>.</p>
-<ul>
-<li><strong>Bac franco-arabe : 100%</strong></li>
-<li><strong>CFEE franco-arabe : 100%</strong></li>
-<li><strong>BFEM franco-arabe : 90%</strong></li>
-</ul>
+
+<section id="resultats">
+<h2>Nos résultats</h2>
+<div class="resultats">
+<div class="carte"><b>100%</b><p>BFEM</p></div>
+<div class="carte"><b>100%</b><p>BAC</p></div>
+<div class="carte"><b>Depuis 2007</b><p>Expérience</p></div>
+</div>
 </section>
+
 <section id="evenements">
 <h2>Événements de l'école</h2>
-<ul>
-<li>Fête de fin d'année</li>
-<li>Remise des prix</li>
-<li>Concours du Coran</li>
-<li>Sorties pédagogiques</li>
-</ul>
+<ul><li>Fête de fin d'année</li><li>Sorties scolaires</li><li>Concours de Coran</li><li>Tournoi interclasses</li></ul>
 </section>
+
 <section id="inscription">
 <h2>Inscription en ligne</h2>
-<form id="formInscription">
-<input name="nom" placeholder="Nom de l'élève" required>
-<input name="prenom" placeholder="Prénom de l'élève" required>
-<input name="telephone" placeholder="Téléphone du parent" required>
-<select name="classe" required>
-<option value="">Choisir la classe</option>
-<option>CI</option><option>CP</option><option>CE1</option><option>CE2</option>
-<option>CM1</option><option>CM2</option><option>6ème</option><option>5ème</option>
-<option>4ème</option><option>3ème</option><option>Seconde</option>
-<option>Première</option><option>Terminale</option>
+<input id="nom" placeholder="Nom de l'élève">
+<input id="parent" placeholder="Nom du parent">
+<input id="tel" placeholder="Téléphone du parent">
+<select id="classe">
+<option>Choisir la classe</option><option>6e</option><option>5e</option><option>4e</option><option>3e</option><option>Seconde</option><option>Première</option><option>Terminale</option>
 </select>
-<textarea name="message" placeholder="Message (facultatif)"></textarea>
-<button type="submit">Envoyer l'inscription</button>
-</form>
-<p id="resultat"></p>
+<button onclick="envoyer()">Envoyer l'inscription sur WhatsApp</button>
 </section>
-<footer>IANS SCHOOL - Thiès, quartier Silmang - Depuis 2007</footer>
+
+<footer>IANS SCHOOL - Thiès, Nimzatt - Depuis 2007<br>77 901 35 91</footer>
+<a class="whatsapp" href="https://wa.me/221779013591?text=Bonjour%20IANS%20SCHOOL,%20je%20veux%20des%20informations%20pour%20une%20inscription." target="_blank">💬 WhatsApp</a>
+
 <script>
-document.getElementById('formInscription').addEventListener('submit', function(e){
-e.preventDefault();
-document.getElementById('resultat').textContent = "Merci ! Votre inscription a été reçue.";
-this.reset();
-});
+function envoyer(){
+let t="Bonjour IANS SCHOOL, je veux inscrire mon enfant.%0A"
++"Élève : "+document.getElementById('nom').value+"%0A"
++"Parent : "+document.getElementById('parent').value+"%0A"
++"Téléphone : "+document.getElementById('tel').value+"%0A"
++"Classe : "+document.getElementById('classe').value;
+window.open("https://wa.me/221779013591?text="+t,"_blank");
+}
 </script>
 </body>
 </html>
