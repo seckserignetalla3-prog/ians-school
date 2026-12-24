@@ -335,5 +335,15 @@ let texte="Bonjour IANS SCHOOL, je veux inscrire mon enfant.%0A"
 window.open("https://wa.me/221779013591?text="+texte);
 }
 </script>
+<script>
+document.querySelector('.paiement.orange').insertAdjacentHTML('beforeend','<br><br><a href="tel:%23144%23" style="display:inline-block;background:white;color:#e65100;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:800;font-size:17px">🟠 Ouvrir Orange Money</a>');
+document.querySelector('.paiement.wave').insertAdjacentHTML('beforeend','<br><br><a href="#" onclick="ouvrirWave(event)" style="display:inline-block;background:white;color:#0a7ea4;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:800;font-size:17px">🔵 Ouvrir Wave</a>');
+function ouvrirWave(e){
+e.preventDefault();
+navigator.clipboard.writeText('779013591');
+alert('Numéro de l\'école copié : 77 901 35 91\n\nWave va s\'ouvrir : touchez Envoyer, collez le numéro, mettez le montant.');
+setTimeout(function(){window.location='intent://#Intent;package=com.wave.personal;end';},600);
+}
+</script>
 </body>
 </html>
