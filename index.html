@@ -14,6 +14,11 @@ h1{color:#0b6b3a;margin:5px}
 .stat{background:#0b6b3a;color:white;padding:20px 35px;border-radius:15px;text-align:center;font-size:22px;font-weight:bold}
 section{max-width:1000px;margin:auto;padding:25px 15px}
 h2{color:#0b6b3a;text-align:center}
+.texte{background:white;padding:25px;border-radius:15px;box-shadow:0 2px 8px #ddd;line-height:1.8;text-align:justify}
+.slogan{text-align:center;color:#0b6b3a;font-weight:bold;font-size:18px}
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.classe{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ddd;text-align:center}
+.classe h3{color:#0b6b3a}
 .galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
 .galerie img{width:100%;height:230px;object-fit:cover;border-radius:12px;background:white}
 .carte{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ddd}
@@ -27,14 +32,38 @@ footer{background:#0b6b3a;color:white;text-align:center;padding:20px;line-height
 <img src="logo.jpeg" alt="Logo">
 <h1>IANS SCHOOL</h1>
 <p>Institut Islamique Al Imam Ahmadou Ndack Seck</p>
-<p>Excellence, Foi et Réussite</p>
+<p>Le savoir, la foi, la discipline et l'excellence</p>
 </header>
 <div class="hero"><img src="batiment.jpeg" alt="Bâtiment de l'école"></div>
 <div class="stats">
+<div class="stat">Depuis<br>2007</div>
 <div class="stat">100%<br>BFEM</div>
 <div class="stat">100%<br>BAC</div>
-<div class="stat">Coran<br>et Sciences</div>
+<div class="stat">5 Corans<br>mémorisés</div>
 </div>
+<section>
+<h2>🏫 Présentation de l'école</h2>
+<div class="texte">
+<p>Créé en 2007, l'Institut Islamique Al Imam Ahmadou Ndack Seck est un établissement d'enseignement et de formation qui accueille chaque année des centaines d'apprenants. Depuis sa création, il s'engage à offrir une éducation de qualité fondée sur la transmission du savoir, la discipline, les valeurs islamiques et l'excellence.</p>
+<p>L'une des particularités de notre établissement réside dans l'importance accordée à l'apprentissage et à la mémorisation du Saint Coran. Avant d'intégrer le cycle franco-arabe, les apprenants suivent une formation coranique durant laquelle ils étudient et mémorisent cinq Corans. Cette étape fondamentale constitue la base de leur parcours éducatif et spirituel.</p>
+<p>Après cette formation coranique, les apprenants poursuivent leur cursus dans le système franco-arabe, du Cours d'Initiation (CI) à la Terminale, en passant par toutes les classes du primaire, du moyen et du secondaire. Cette formation leur permet de concilier les enseignements religieux et les enseignements généraux.</p>
+<p>Chaque année, l'Institut présente des candidats aux différents examens nationaux, notamment le CFEE, le BFEM et le Baccalauréat. Grâce au dévouement de son personnel enseignant, à la rigueur de son encadrement et au sérieux de ses apprenants, l'établissement enregistre des taux de réussite très élevés.</p>
+<p>Au-delà de la formation académique et religieuse, notre établissement accorde également une importance particulière au développement physique et moral des élèves. À travers la pratique du taekwondo, il forme des sportifs disciplinés et persévérants, dont certains atteignent le niveau de la ceinture noire.</p>
+<p>Depuis près de 19 ans, l'Institut Islamique Al Imam Ahmadou Ndack Seck poursuit ainsi sa mission : former des générations instruites, pieuses, disciplinées, responsables et capables de contribuer au développement de la société.</p>
+<p class="slogan">Institut Islamique Al Imam Ahmadou Ndack Seck : le savoir, la foi, la discipline et l'excellence.</p>
+</div>
+</section>
+<section>
+<h2>🎓 Nos classes et niveaux</h2>
+<div class="classes">
+<div class="classe"><h3>📖 Formation coranique</h3><p>Apprentissage et mémorisation de cinq Corans, base du parcours éducatif et spirituel.</p></div>
+<div class="classe"><h3>✏️ Primaire</h3><p>Du CI au CM2<br>Examen : CFEE</p></div>
+<div class="classe"><h3>📚 Moyen</h3><p>De la 6ème à la 3ème<br>Examen : BFEM</p></div>
+<div class="classe"><h3>🎓 Secondaire</h3><p>De la Seconde à la Terminale<br>Examen : Baccalauréat</p></div>
+<div class="classe"><h3>🥋 Taekwondo</h3><p>Discipline, persévérance, jusqu'à la ceinture noire.</p></div>
+<div class="classe"><h3>💻 Informatique</h3><p>Une salle informatique pour préparer les élèves au monde moderne.</p></div>
+</div>
+</section>
 <section>
 <h2>📸 Nos événements et la vie de l'école</h2>
 <div class="galerie" id="galerie"><p>Chargement des photos...</p></div>
@@ -45,7 +74,7 @@ footer{background:#0b6b3a;color:white;text-align:center;padding:20px;line-height
 <input id="nom" placeholder="Nom de l'élève">
 <input id="prenom" placeholder="Prénom de l'élève">
 <input id="tel" placeholder="Téléphone du parent">
-<select id="classe"><option>Choisir la classe</option><option>Préscolaire</option><option>Primaire</option><option>Collège</option><option>Lycée</option></select>
+<select id="classe"><option>Choisir la classe</option><option>Formation coranique</option><option>Primaire (CI à CM2)</option><option>Moyen (6ème à 3ème)</option><option>Secondaire (Seconde à Terminale)</option></select>
 <textarea id="message" placeholder="Message"></textarea>
 <button onclick="envoyer()">Envoyer l'inscription sur WhatsApp</button>
 </div>
