@@ -5,44 +5,69 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IANS SCHOOL - Institut Islamique Al Imam Ahmadou Ndack Seck</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7f5;color:#222}
-header{background:white;text-align:center;padding:15px;box-shadow:0 2px 8px #ccc}
-header img{width:110px}
-h1{color:#0b6b3a;margin:5px}
-.hero img{width:100%;max-height:450px;object-fit:cover}
-.stats{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:25px}
-.stat{background:#0b6b3a;color:white;padding:20px 35px;border-radius:15px;text-align:center;font-size:22px;font-weight:bold}
-section{max-width:1000px;margin:auto;padding:25px 15px}
-h2{color:#0b6b3a;text-align:center}
-.texte{background:white;padding:25px;border-radius:15px;box-shadow:0 2px 8px #ddd;line-height:1.8;text-align:justify}
-.slogan{text-align:center;color:#0b6b3a;font-weight:bold;font-size:18px}
-.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.classe{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ddd;text-align:center}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f4f7f4;color:#1c2b21}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:space-between;padding:8px 20px;box-shadow:0 2px 15px rgba(0,0,0,.12)}
+nav .marque{display:flex;align-items:center;gap:12px;font-weight:800;color:#0b6b3a;font-size:20px}
+nav img{width:52px;height:52px;object-fit:contain}
+nav a{color:#0b6b3a;text-decoration:none;font-weight:600;margin-left:18px}
+nav a:hover{color:#c9a227}
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;text-align:center;color:white;background:linear-gradient(rgba(4,60,32,.72),rgba(4,60,32,.55)),url('batiment.jpeg') center/cover}
+.hero h1{font-size:clamp(38px,7vw,72px);margin:10px;letter-spacing:2px}
+.hero p{font-size:clamp(16px,3vw,24px);margin:6px}
+.hero .slogan{color:#f2d06b;font-weight:700}
+.boutons{margin-top:25px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.bouton{background:#c9a227;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:700}
+.bouton.vert{background:#25D366}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;max-width:1050px;margin:-55px auto 0;padding:0 15px;position:relative}
+.stat{background:white;border-top:5px solid #c9a227;padding:25px;border-radius:18px;text-align:center;font-size:24px;font-weight:800;color:#0b6b3a;box-shadow:0 10px 25px rgba(0,0,0,.13)}
+.stat span{display:block;font-size:15px;color:#555;margin-top:5px}
+section{max-width:1050px;margin:auto;padding:55px 15px 10px}
+h2{color:#0b6b3a;text-align:center;font-size:32px;margin-bottom:8px}
+.ligne{width:80px;height:4px;background:#c9a227;border-radius:5px;margin:0 auto 28px}
+.texte{background:white;padding:32px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.09);line-height:1.9;text-align:justify;font-size:17px}
+.slogan2{text-align:center;color:#0b6b3a;font-weight:800;font-size:19px}
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.classe{background:white;padding:28px 20px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.09);text-align:center;transition:.3s}
+.classe:hover{transform:translateY(-7px)}
+.classe .icone{font-size:42px}
 .classe h3{color:#0b6b3a}
-.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
-.galerie img{width:100%;height:230px;object-fit:cover;border-radius:12px;background:white}
-.carte{background:white;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ddd}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:14px;background:#25D366;color:white;border:0;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
-footer{background:#0b6b3a;color:white;text-align:center;padding:20px;line-height:1.7}
+.galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.galerie img{width:100%;height:240px;object-fit:cover;border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,.15);transition:.3s}
+.galerie img:hover{transform:scale(1.03)}
+.carte{background:white;padding:30px;border-radius:20px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1.5px solid #cfd8d1;border-radius:12px;font-size:16px}
+button{width:100%;padding:16px;background:#25D366;color:white;border:0;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer}
+footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align:center;padding:35px 15px;line-height:1.9;margin-top:55px}
+.whatsapp{position:fixed;right:20px;bottom:20px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:20}
+.reveler{opacity:0;transform:translateY(25px);transition:.7s}
+.reveler.visible{opacity:1;transform:none}
+@media(max-width:650px){nav .liens{display:none}}
 </style>
 </head>
 <body>
-<header>
-<img src="logo.jpeg" alt="Logo">
+<nav>
+<div class="marque"><img src="logo.jpeg" alt="Logo"> IANS SCHOOL</div>
+<div class="liens"><a href="#presentation">Présentation</a><a href="#classes">Classes</a><a href="#photos">Photos</a><a href="#inscription">Inscription</a></div>
+</nav>
+<div class="hero">
+<div>
+<p>Bienvenue à l'</p>
 <h1>IANS SCHOOL</h1>
 <p>Institut Islamique Al Imam Ahmadou Ndack Seck</p>
-<p>Le savoir, la foi, la discipline et l'excellence</p>
-</header>
-<div class="hero"><img src="batiment.jpeg" alt="Bâtiment de l'école"></div>
-<div class="stats">
-<div class="stat">Depuis<br>2007</div>
-<div class="stat">100%<br>BFEM</div>
-<div class="stat">100%<br>BAC</div>
-<div class="stat">5 Corans<br>mémorisés</div>
+<p class="slogan">Le savoir, la foi, la discipline et l'excellence</p>
+<div class="boutons"><a class="bouton" href="#inscription">📝 S'inscrire</a><a class="bouton vert" href="https://wa.me/221779013591">💬 WhatsApp</a></div>
 </div>
-<section>
-<h2>🏫 Présentation de l'école</h2>
+</div>
+<div class="stats">
+<div class="stat">2007<span>Année de création</span></div>
+<div class="stat">100%<span>Réussite au BFEM</span></div>
+<div class="stat">100%<span>Réussite au BAC</span></div>
+<div class="stat">5<span>Corans mémorisés</span></div>
+</div>
+<section id="presentation" class="reveler">
+<h2>🏫 Présentation de l'école</h2><div class="ligne"></div>
 <div class="texte">
 <p>Créé en 2007, l'Institut Islamique Al Imam Ahmadou Ndack Seck est un établissement d'enseignement et de formation qui accueille chaque année des centaines d'apprenants. Depuis sa création, il s'engage à offrir une éducation de qualité fondée sur la transmission du savoir, la discipline, les valeurs islamiques et l'excellence.</p>
 <p>L'une des particularités de notre établissement réside dans l'importance accordée à l'apprentissage et à la mémorisation du Saint Coran. Avant d'intégrer le cycle franco-arabe, les apprenants suivent une formation coranique durant laquelle ils étudient et mémorisent cinq Corans. Cette étape fondamentale constitue la base de leur parcours éducatif et spirituel.</p>
@@ -50,26 +75,26 @@ footer{background:#0b6b3a;color:white;text-align:center;padding:20px;line-height
 <p>Chaque année, l'Institut présente des candidats aux différents examens nationaux, notamment le CFEE, le BFEM et le Baccalauréat. Grâce au dévouement de son personnel enseignant, à la rigueur de son encadrement et au sérieux de ses apprenants, l'établissement enregistre des taux de réussite très élevés.</p>
 <p>Au-delà de la formation académique et religieuse, notre établissement accorde également une importance particulière au développement physique et moral des élèves. À travers la pratique du taekwondo, il forme des sportifs disciplinés et persévérants, dont certains atteignent le niveau de la ceinture noire.</p>
 <p>Depuis près de 19 ans, l'Institut Islamique Al Imam Ahmadou Ndack Seck poursuit ainsi sa mission : former des générations instruites, pieuses, disciplinées, responsables et capables de contribuer au développement de la société.</p>
-<p class="slogan">Institut Islamique Al Imam Ahmadou Ndack Seck : le savoir, la foi, la discipline et l'excellence.</p>
+<p class="slogan2">Institut Islamique Al Imam Ahmadou Ndack Seck : le savoir, la foi, la discipline et l'excellence.</p>
 </div>
 </section>
-<section>
-<h2>🎓 Nos classes et niveaux</h2>
+<section id="classes" class="reveler">
+<h2>🎓 Nos classes et niveaux</h2><div class="ligne"></div>
 <div class="classes">
-<div class="classe"><h3>📖 Formation coranique</h3><p>Apprentissage et mémorisation de cinq Corans, base du parcours éducatif et spirituel.</p></div>
-<div class="classe"><h3>✏️ Primaire</h3><p>Du CI au CM2<br>Examen : CFEE</p></div>
-<div class="classe"><h3>📚 Moyen</h3><p>De la 6ème à la 3ème<br>Examen : BFEM</p></div>
-<div class="classe"><h3>🎓 Secondaire</h3><p>De la Seconde à la Terminale<br>Examen : Baccalauréat</p></div>
-<div class="classe"><h3>🥋 Taekwondo</h3><p>Discipline, persévérance, jusqu'à la ceinture noire.</p></div>
-<div class="classe"><h3>💻 Informatique</h3><p>Une salle informatique pour préparer les élèves au monde moderne.</p></div>
+<div class="classe"><div class="icone">📖</div><h3>Formation coranique</h3><p>Apprentissage et mémorisation de cinq Corans, base du parcours éducatif et spirituel.</p></div>
+<div class="classe"><div class="icone">✏️</div><h3>Primaire</h3><p>Du CI au CM2<br><b>Examen : CFEE</b></p></div>
+<div class="classe"><div class="icone">📚</div><h3>Moyen</h3><p>De la 6ème à la 3ème<br><b>Examen : BFEM</b></p></div>
+<div class="classe"><div class="icone">🎓</div><h3>Secondaire</h3><p>De la Seconde à la Terminale<br><b>Examen : Baccalauréat</b></p></div>
+<div class="classe"><div class="icone">🥋</div><h3>Taekwondo</h3><p>Discipline, persévérance, jusqu'à la ceinture noire.</p></div>
+<div class="classe"><div class="icone">💻</div><h3>Informatique</h3><p>Une salle informatique pour préparer les élèves au monde moderne.</p></div>
 </div>
 </section>
-<section>
-<h2>📸 Nos événements et la vie de l'école</h2>
+<section id="photos" class="reveler">
+<h2>📸 Nos événements et la vie de l'école</h2><div class="ligne"></div>
 <div class="galerie" id="galerie"><p>Chargement des photos...</p></div>
 </section>
-<section>
-<h2>📝 Inscription en ligne</h2>
+<section id="inscription" class="reveler">
+<h2>📝 Inscription en ligne</h2><div class="ligne"></div>
 <div class="carte">
 <input id="nom" placeholder="Nom de l'élève">
 <input id="prenom" placeholder="Prénom de l'élève">
@@ -80,10 +105,12 @@ footer{background:#0b6b3a;color:white;text-align:center;padding:20px;line-height
 </div>
 </section>
 <footer>
-IANS SCHOOL - Institut Islamique Al Imam Ahmadou Ndack Seck<br>
+<b>IANS SCHOOL</b> - Institut Islamique Al Imam Ahmadou Ndack Seck<br>
 📍 Quartier Silmang, Thiès<br>
-📞 77 901 35 91
+📞 77 901 35 91<br>
+Le savoir, la foi, la discipline et l'excellence
 </footer>
+<a class="whatsapp" href="https://wa.me/221779013591" title="WhatsApp">💬</a>
 <script>
 fetch("https://api.github.com/repos/seckserignetalla3-prog/ians-school/contents/")
 .then(r=>r.json())
@@ -102,6 +129,8 @@ let texte="Bonjour IANS SCHOOL, je veux inscrire mon enfant.%0A"
 +"Message : "+document.getElementById("message").value;
 window.open("https://wa.me/221779013591?text="+texte);
 }
+let observateur=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}));
+document.querySelectorAll(".reveler").forEach(el=>observateur.observe(el));
 </script>
 </body>
 </html>
