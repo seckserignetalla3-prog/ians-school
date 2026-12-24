@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b6b3a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="logo.jpeg">
 <title>IANS SCHOOL - Institut Islamique Al Imam Ahmadou Ndack Seck</title>
 <style>
 *{box-sizing:border-box}
@@ -18,9 +21,10 @@ nav a{color:#0b6b3a;text-decoration:none;font-weight:600;margin-left:18px}
 .hero p{font-size:clamp(16px,3vw,24px);margin:6px}
 .hero .slogan{color:#f2d06b;font-weight:700}
 .boutons{margin-top:25px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
-.bouton{background:#c9a227;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:700}
+.bouton{background:#c9a227;color:white;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:700;border:0;font-size:16px;cursor:pointer}
 .bouton.vert{background:#25D366}
 .bouton.bleu{background:#1a73e8}
+.bouton.installer{background:white;color:#0b6b3a}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;max-width:1050px;margin:-55px auto 0;padding:0 15px;position:relative}
 .stat{background:white;border-top:5px solid #c9a227;padding:25px;border-radius:18px;text-align:center;font-size:24px;font-weight:800;color:#0b6b3a;box-shadow:0 10px 25px rgba(0,0,0,.13)}
 .stat span{display:block;font-size:15px;color:#555;margin-top:5px}
@@ -98,130 +102,9 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <p>Bienvenue à l'</p><h1>IANS SCHOOL</h1>
 <p>Institut Islamique Al Imam Ahmadou Ndack Seck</p>
 <p class="slogan">Le savoir, la foi, la discipline et l'excellence</p>
-<div class="boutons"><a class="bouton" href="#inscription">📝 S'inscrire</a><a class="bouton" href="#paiement">💳 Payer</a><a class="bouton bleu" href="https://www.google.com/maps/search/?api=1&query=Institut+Islamique+Al+Imam+Ahmadou+Ndack+Seck+Silmang+Thies" target="_blank">📍 Itinéraire</a><a class="bouton vert" href="https://wa.me/221779013591">💬 WhatsApp</a></div>
+<div class="boutons"><a class="bouton" href="#inscription">📝 S'inscrire</a><a class="bouton" href="#paiement">💳 Payer</a><a class="bouton bleu" href="https://www.google.com/maps/search/?api=1&query=Institut+Islamique+Al+Imam+Ahmadou+Ndack+Seck+Silmang+Thies" target="_blank">📍 Itinéraire</a><button class="bouton installer" onclick="installerApp()">📲 Installer l'application</button><a class="bouton vert" href="https://wa.me/221779013591">💬 WhatsApp</a></div>
 </div></div>
 <div class="stats">
 <div class="stat">2007<span>Année de création</span></div>
 <div class="stat">487<span>Élèves</span></div>
 <div class="stat">100%<span>Réussite au BFEM</span></div>
-<div class="stat">100%<span>Réussite au BAC</span></div>
-<div class="stat cliquable" onclick="afficherHafiz()">📖<span>Ont mémorisé le Saint Coran</span><span class="voir">Cliquez pour voir la liste ➜</span></div>
-</div>
-<div class="liste-hafiz" id="listeHafiz">
-<div class="boite">
-<h3>🏆 Ils ont mémorisé le Saint Coran</h3>
-<p style="text-align:center">Qu'Allah les bénisse et récompense leurs parents et leurs enseignants.</p>
-<div class="noms">
-<div class="nom">🏅 Exemple Nom 1</div>
-<div class="nom">🏅 Exemple Nom 2</div>
-<div class="nom">🏅 Exemple Nom 3</div>
-<div class="nom">🏅 Exemple Nom 4</div>
-</div>
-</div>
-</div>
-<div class="annonce">
-<div class="boite">
-📢 <b>Annonces de l'école</b><br>
-📝 Les inscriptions sont ouvertes ! Venez inscrire vos enfants.<br>
-👨‍👩‍👧 Réunion des parents <b>chaque 2 mois</b> à l'école. Votre présence est importante pour la réussite de vos enfants.
-</div>
-</div>
-<section id="presentation">
-<h2>🏫 Présentation de l'école</h2><div class="ligne"></div>
-<button class="ecouter" id="boutonEcouter" onclick="ecouter()">🔊 Écouter la présentation</button>
-<div class="texte" id="textePresentation">
-<p>Créé en 2007, l'Institut Islamique Al Imam Ahmadou Ndack Seck est un établissement d'enseignement et de formation qui accueille chaque année des centaines d'apprenants. Depuis sa création, il s'engage à offrir une éducation de qualité fondée sur la transmission du savoir, la discipline, les valeurs islamiques et l'excellence.</p>
-<p>L'une des particularités de notre établissement réside dans l'importance accordée à l'apprentissage et à la mémorisation du Saint Coran. Avant d'intégrer le cycle franco-arabe, les apprenants suivent une formation coranique durant laquelle ils étudient et mémorisent cinq Corans. Cette étape fondamentale constitue la base de leur parcours éducatif et spirituel.</p>
-<p>Après cette formation coranique, les apprenants poursuivent leur cursus dans le système franco-arabe, du Cours d'Initiation (CI) à la Terminale, en passant par toutes les classes du primaire, du moyen et du secondaire. Cette formation leur permet de concilier les enseignements religieux et les enseignements généraux.</p>
-<p>Chaque année, l'Institut présente des candidats aux différents examens nationaux, notamment le CFEE, le BFEM et le Baccalauréat. Grâce au dévouement de son personnel enseignant, à la rigueur de son encadrement et au sérieux de ses apprenants, l'établissement enregistre des taux de réussite très élevés.</p>
-<p>Au-delà de la formation académique et religieuse, notre établissement accorde également une importance particulière au développement physique et moral des élèves. À travers la pratique du taekwondo, il forme des sportifs disciplinés et persévérants, dont certains atteignent le niveau de la ceinture noire.</p>
-<p>Depuis près de 19 ans, l'Institut Islamique Al Imam Ahmadou Ndack Seck poursuit ainsi sa mission : former des générations instruites, pieuses, disciplinées, responsables et capables de contribuer au développement de la société.</p>
-<p class="slogan2">Institut Islamique Al Imam Ahmadou Ndack Seck : le savoir, la foi, la discipline et l'excellence.</p>
-</div>
-</section>
-<section id="directeur">
-<h2>🎙️ Le mot du directeur</h2><div class="ligne"></div>
-<div class="directeur">
-<img src="WhatsApp Image 2026-12-24 at 14.50.41.jpeg" alt="Le directeur">
-<div>
-<h3>Oustaz Ahmadou Moukhtar Diop</h3>
-<p class="fonction">Directeur de l'Institut</p>
-<p>Assalamou aleykoum, chers parents.</p>
-<p>Bienvenue à l'Institut Islamique Al Imam Ahmadou Ndack Seck. Depuis 2007, notre mission est de former des enfants instruits, pieux et disciplinés, en commençant par l'apprentissage et la mémorisation du Saint Coran, puis en poursuivant dans le système franco-arabe jusqu'à la Terminale.</p>
-<p>Avec votre confiance et le travail de nos enseignants, nos élèves réussissent chaque année au CFEE, au BFEM et au Baccalauréat. Ensemble, préparons l'avenir de vos enfants dans la foi et l'excellence.</p>
-<p><b>Qu'Allah bénisse nos élèves et leurs familles.</b></p>
-</div>
-</div>
-</section>
-<section id="classes">
-<h2>🎓 Nos classes et niveaux</h2><div class="ligne"></div>
-<p style="text-align:center">👆 Cliquez sur une case pour voir les détails</p>
-<div class="classes">
-<div class="classe" onclick="afficher('coranique',this)"><div class="icone">📖</div><h3>Formation coranique</h3><p>Apprentissage et mémorisation de cinq Corans.</p><p class="clique">Cliquez pour voir ➜</p></div>
-<div class="classe" onclick="afficher('primaire',this)"><div class="icone">✏️</div><h3>Primaire</h3><p>Du CI au CM2<br><b>Examen : CFEE</b></p><p class="clique">Cliquez pour voir ➜</p></div>
-<div class="classe" onclick="afficher('moyen',this)"><div class="icone">📚</div><h3>Moyen</h3><p>De la 6ème à la 3ème<br><b>Examen : BFEM</b></p><p class="clique">Cliquez pour voir ➜</p></div>
-<div class="classe" onclick="afficher('secondaire',this)"><div class="icone">🎓</div><h3>Secondaire</h3><p>De la Seconde à la Terminale<br><b>Examen : Baccalauréat</b></p><p class="clique">Cliquez pour voir ➜</p></div>
-<div class="classe" onclick="afficher('taekwondo',this)"><div class="icone">🥋</div><h3>Taekwondo</h3><p>Discipline, persévérance, jusqu'à la ceinture noire.</p><p class="clique">Cliquez pour voir ➜</p></div>
-<div class="classe" onclick="afficher('informatique',this)"><div class="icone">💻</div><h3>Informatique</h3><p>Préparer les élèves au monde moderne.</p><p class="clique">Cliquez pour voir ➜</p></div>
-</div>
-<div class="detail" id="detail"></div>
-</section>
-<section id="tarifs">
-<h2>💰 Nos tarifs</h2><div class="ligne"></div>
-<div class="tarifs">
-<div class="tarif"><div style="font-size:42px">📝</div><h3>Inscription</h3><div class="prix">55 000 FCFA</div><p>À payer une fois à l'inscription de l'élève.</p></div>
-<div class="tarif"><div style="font-size:42px">📅</div><h3>Mensualité</h3><div class="prix">30 000 FCFA</div><p>Par mois, pour la scolarité de l'élève.</p></div>
-</div>
-<p style="text-align:center;margin-top:22px"><a class="bouton" href="#paiement">💳 Payer par Orange Money ou Wave</a></p>
-</section>
-<section id="espace">
-<h2>👨‍🎓 Espace Élève</h2><div class="ligne"></div>
-<div class="carte">
-<p style="text-align:center">Parent, entrez le matricule et le code secret de votre enfant pour voir son dossier.</p>
-<input id="matricule" placeholder="Matricule (exemple : IANS001)">
-<input id="code" type="password" placeholder="Code secret">
-<button class="chercher" onclick="voirDossier()">Voir le dossier de mon enfant</button>
-<div class="dossier" id="dossier"></div>
-</div>
-</section>
-<section id="paiement">
-<h2>💳 Paiement Orange Money et Wave</h2><div class="ligne"></div>
-<p style="text-align:center">Chers parents, vous pouvez payer l'inscription et les mensualités depuis votre téléphone, sans vous déplacer.</p>
-<div class="paiements">
-<div class="paiement orange">
-<div style="font-size:45px">🟠</div>
-<h3>Orange Money</h3>
-<p>Composez <b>#144#</b> ou ouvrez l'application Orange Money, choisissez <b>Transfert d'argent</b>, puis envoyez au numéro de l'école :</p>
-<div class="numero">77 901 35 91</div>
-<button onclick="copierNumero(this)">📋 Copier le numéro</button>
-</div>
-<div class="paiement wave">
-<div style="font-size:45px">🔵</div>
-<h3>Wave</h3>
-<p>Ouvrez l'application <b>Wave</b>, choisissez <b>Envoyer</b>, puis envoyez au numéro de l'école :</p>
-<div class="numero">77 901 35 91</div>
-<button onclick="copierNumero(this)">📋 Copier le numéro</button>
-</div>
-</div>
-<div class="carte">
-<h3 style="color:#0b6b3a;text-align:center">✅ Après le paiement, confirmez ici</h3>
-<p style="text-align:center">Remplissez ce petit formulaire, il enverra la confirmation à l'école sur WhatsApp. Gardez votre reçu ou capture d'écran.</p>
-<input id="payNom" placeholder="Nom et prénom de l'élève">
-<input id="payClasse" placeholder="Classe de l'élève (exemple : CM2)">
-<select id="payMotif"><option>Motif du paiement</option><option>Inscription</option><option>Mensualité</option><option>Tenue / Uniforme</option><option>Transport</option><option>Autre</option></select>
-<input id="payMontant" type="number" placeholder="Montant payé (en FCFA)">
-<select id="payMoyen"><option>Moyen de paiement</option><option>Orange Money</option><option>Wave</option></select>
-<button onclick="confirmerPaiement()">Envoyer la confirmation sur WhatsApp</button>
-</div>
-</section>
-<section id="photos">
-<h2>📸 Nos événements et la vie de l'école</h2><div class="ligne"></div>
-<div class="galerie" id="galerie"><p>Chargement des photos...</p></div>
-</section>
-<section id="faq">
-<h2>❓ Questions fréquentes des parents</h2><div class="ligne"></div>
-<details><summary>👶 À quel âge mon enfant peut-il commencer ?</summary><p>Les enfants commencent entre <b>7 et 12 ans</b>, par la formation coranique.</p></details>
-<details><summary>📄 Quels documents faut-il pour l'inscription ?</summary><p>Il faut : un <b>extrait de naissance</b>, <b>1 photo d'identité</b> et un <b>certificat de scolarité</b>.</p></details>
-<details><summary>💰 Combien coûte la scolarité ?</summary><p>L'inscription est de <b>55 000 FCFA</b> et la mensualité de <b>30 000 FCFA par mois</b>.</p></details>
-<details><summary>💳 Comment payer ?</summary><p>Vous pouvez payer par <b>Orange Money</b> ou <b>Wave</b> au <b>77 901 35 91</b>, ou directement à l'école. Après le paiement, confirmez dans la partie Paiement du site.</p></details>
-<details>
