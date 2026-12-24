@@ -6,24 +6,29 @@
 <title>IANS SCHOOL - Thiès</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f4f7f5;color:#222}
-header{background:#075e3a;color:white;text-align:center;padding:35px 15px}
+header{background:#075e3a;color:white;text-align:center;padding:25px 15px}
+.logo{width:130px;height:130px;object-fit:contain;background:white;border-radius:50%;padding:8px}
 nav{background:#0a7a4b;text-align:center;padding:12px}
-nav a{color:white;margin:0 10px;text-decoration:none;font-weight:bold}
+nav a{color:white;margin:0 8px;text-decoration:none;font-weight:bold}
 section{background:white;margin:18px auto;padding:22px;max-width:900px;border-radius:12px}
 h2{color:#075e3a}
+.photo{width:100%;border-radius:12px}
 .prix{font-size:28px;color:#075e3a;font-weight:bold}
-.resultats{display:flex;gap:12px;flex-wrap:wrap}
+.resultats,.galerie{display:flex;gap:12px;flex-wrap:wrap}
 .carte{flex:1;min-width:150px;background:#e8f5ee;text-align:center;padding:20px;border-radius:12px}
 .carte b{font-size:34px;color:#075e3a}
+.evenement{flex:1;min-width:200px;text-align:center}
+.evenement img{width:100%;height:180px;object-fit:cover;border-radius:12px;background:#ddd}
 input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
 button{width:100%;background:#075e3a;color:white;border:0;padding:15px;border-radius:8px;font-size:17px;font-weight:bold}
-.whatsapp{position:fixed;right:16px;bottom:16px;background:#25d366;color:white;padding:15px 20px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 3px 10px #999}
-.appeler{display:block;text-align:center;background:#075e3a;color:white;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold}
+.whatsapp{position:fixed;right:16px;bottom:16px;background:#25d366;color:white;padding:15px 20px;border-radius:30px;text-decoration:none;font-weight:bold}
+.appeler{display:block;text-align:center;background:#075e3a;color:white;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
 footer{text-align:center;padding:25px;color:#555}
 </style>
 </head>
 <body>
 <header>
+<img class="logo" src="logo.jpeg" alt="Logo IANS SCHOOL">
 <h1>Bienvenue à IANS SCHOOL</h1>
 <p>Thiès, quartier Nimzatt, sur la route de Keur Thiem</p>
 <p>De la 6e à la Terminale - Depuis 2007</p>
@@ -34,6 +39,7 @@ footer{text-align:center;padding:25px;color:#555}
 
 <section id="ecole">
 <h2>Notre école</h2>
+<img class="photo" src="batiment.jpeg" alt="Bâtiment de IANS SCHOOL">
 <p>IANS SCHOOL accompagne les élèves de la 6e à la Terminale avec un encadrement sérieux, des enseignants expérimentés et un suivi régulier des parents.</p>
 <a class="appeler" href="tel:+221779013591">📞 Appeler l'école : 77 901 35 91</a>
 </section>
@@ -58,7 +64,12 @@ footer{text-align:center;padding:25px;color:#555}
 
 <section id="evenements">
 <h2>Événements de l'école</h2>
-<ul><li>Fête de fin d'année</li><li>Sorties scolaires</li><li>Concours de Coran</li><li>Tournoi interclasses</li></ul>
+<div class="galerie">
+<div class="evenement"><img src="evenement1.jpeg" alt="Fête de fin d'année"><p><b>Fête de fin d'année</b></p></div>
+<div class="evenement"><img src="evenement2.jpeg" alt="Sortie scolaire"><p><b>Sorties scolaires</b></p></div>
+<div class="evenement"><img src="evenement3.jpeg" alt="Concours de Coran"><p><b>Concours de Coran</b></p></div>
+<div class="evenement"><img src="evenement4.jpeg" alt="Tournoi interclasses"><p><b>Tournoi interclasses</b></p></div>
+</div>
 </section>
 
 <section id="inscription">
