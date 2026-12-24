@@ -1,0 +1,13 @@
+{
+  "name": "IANS SCHOOL",
+  "short_name": "IANS SCHOOL",
+  "description": "Institut Islamique Al Imam Ahmadou Ndack Seck - Thiès",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b6b3a",
+  "icons": [
+    { "src": "logo.jpeg", "sizes": "512x512", "type": "image/jpeg" },
+    { "src": "logo.jpeg", "sizes": "192x192", "type": "image/jpeg" }
+  ]
+}
