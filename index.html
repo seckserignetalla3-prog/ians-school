@@ -372,5 +372,16 @@ alert('Numéro de l\'école copié : 77 901 35 91\n\nWave va s\'ouvrir : touchez
 setTimeout(function(){window.location='intent://#Intent;package=com.wave.personal;end';},600);
 }
 </script>
-</body>
+
+<script>
+let zoomSite = 100;
+document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.trim() === 'A+'){
+    b.onclick = function(){ zoomSite += 10; document.body.style.zoom = zoomSite + '%'; };
+  }
+  if(b.textContent.trim() === 'A-'){
+    b.onclick = function(){ zoomSite -= 10; document.body.style.zoom = zoomSite + '%'; };
+  }
+});
+</script></body>
 </html>
