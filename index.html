@@ -659,5 +659,70 @@ setTimeout(function(){document.querySelectorAll(".cfee-barre").forEach(function(
     fond.onclick=function(e){if(e.target===fond)fond.style.display='none';};
   },500);
 })();
+</script><script>
+(function(){
+  const donnees={
+    'BFEM':{
+      titre:'📊 Résultats au BFEM',
+      resultats:[
+        ['1ère promotion - 2018',100],['2ème promotion - 2020',100],
+        ['3ème promotion - 2021',100],['4ème promotion - 2023',90],
+        ['5ème promotion - 2024',100],['6ème promotion - 2026',95]
+      ]
+    },
+    'BAC':{
+      titre:'🎓 Résultats au BAC',
+      resultats:[
+        ['1ère promotion - 2020',100],['2ème promotion - 2023',100],
+        ['3ème promotion - 2025',100],['4ème promotion - 2026',100]
+      ]
+    }
+  };
+  function normaliser(t){return t.replace(/\s+/g,' ').trim();}
+  function trouverCarte(mot){
+    const els=[...document.querySelectorAll('div,span,p,strong,li')];
+    let el=els.filter(e=>normaliser(e.textContent).includes('réussite au '+mot))
+              .sort((a,b)=>a.textContent.length-b.textContent.length)[0];
+    if(!el) return null;
+    while(el.parentElement && el.parentElement.children.length<4){el=el.parentElement;}
+    return el;
+  }
+  function creerFenetre(info){
+    const fond=document.createElement('div');
+    fond.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;overflow-y:auto;padding:20px';
+    let html='<div style="max-width:700px;margin:30px auto;background:white;border-radius:15px;padding:25px;font-family:Arial;position:relative">'
+      +'<button class="fermer-fenetre" style="position:absolute;top:10px;right:15px;border:none;background:#0b6e4f;color:white;width:35px;height:35px;border-radius:50%;font-size:18px;cursor:pointer">✕</button>'
+      +'<h2>'+info.titre+'</h2>';
+    info.resultats.forEach(function(r){
+      html+='<p><strong>'+r[0]+' :</strong> '+r[1]+'%</p>'
+        +'<div style="background:#e5e7eb;border-radius:10px;height:22px;margin-bottom:15px">'
+        +'<div class="barre-fenetre" data-largeur="'+r[1]+'" style="width:0;height:100%;background:#0b6e4f;border-radius:10px;transition:width 1.5s"></div></div>';
+    });
+    html+='</div>';
+    fond.innerHTML=html;
+    document.body.appendChild(fond);
+    fond.querySelector('.fermer-fenetre').onclick=function(){fond.style.display='none';};
+    fond.onclick=function(e){if(e.target===fond)fond.style.display='none';};
+    return fond;
+  }
+  let essais=0;
+  const minuteur=setInterval(function(){
+    essais++;
+    const carteBFEM=trouverCarte('BFEM');
+    const carteBAC=trouverCarte('BAC');
+    if(!carteBFEM || !carteBAC){if(essais>40)clearInterval(minuteur);return;}
+    clearInterval(minuteur);
+    [['BFEM',carteBFEM],['BAC',carteBAC]].forEach(function(paire){
+      const fond=creerFenetre(donnees[paire[0]]);
+      paire[1].style.cursor='pointer';
+      paire[1].onclick=function(){
+        fond.style.display='block';
+        setTimeout(function(){
+          fond.querySelectorAll('.barre-fenetre').forEach(function(b){b.style.width=b.dataset.largeur+'%';});
+        },300);
+      };
+    });
+  },500);
+})();
 </script></body>
 </html>
