@@ -919,5 +919,18 @@ if(caches.length){
  b.onclick=function(){caches.forEach(function(p){p.style.display='block'});b.remove()};
  caches[0].parentNode.insertBefore(b,caches[0]);
 }
+</script><script>
+var menu=document.createElement('div');
+menu.style.cssText='position:fixed;top:0;left:0;right:0;background:#0b6e4f;color:#fff;display:flex;justify-content:space-around;padding:12px 5px;z-index:9999;font-weight:bold;font-size:14px';
+menu.innerHTML='<a href="#" style="color:#fff;text-decoration:none">Accueil</a><a href="#presentation" style="color:#fff;text-decoration:none">Présentation</a><a href="#formations" style="color:#fff;text-decoration:none">Formations</a><a href="#contact" style="color:#fff;text-decoration:none">Contact</a>';
+document.body.appendChild(menu);
+document.body.style.paddingTop='50px';
+document.querySelectorAll('h1,h2,h3').forEach(function(h){
+ var t=h.textContent.toLowerCase();
+ if(t.includes('présentation'))h.id='presentation';
+ if(t.includes('formation'))h.id='formations';
+ if(t.includes('contact'))h.id='contact';
+});
+document.documentElement.style.scrollBehavior='smooth';
 </script></body>
 </html>
