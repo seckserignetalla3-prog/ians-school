@@ -1000,5 +1000,23 @@ setInterval(function(){
   }
  });
 },300);
+</script><script>
+setInterval(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.id!='btnAr'&&(b.textContent.includes('عربي')||b.textContent.includes('Français')))b.remove();
+ });
+ if(!document.getElementById('btnAr')){
+  var enAr=document.cookie.includes('/ar');
+  var b=document.createElement('button');
+  b.id='btnAr';
+  b.textContent=enAr?'🌐 FR':'🌐 AR';
+  b.style.cssText='position:fixed;top:80px;left:15px;background:#b8860b;color:#fff;border:none;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:bold;z-index:9999;cursor:pointer';
+  b.onclick=function(e){e.stopPropagation();
+   if(enAr)document.cookie='googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+   else document.cookie='googtrans=/fr/ar;path=/';
+   location.reload();};
+  document.body.appendChild(b);
+ }
+},300);
 </script></body>
 </html>
