@@ -1047,5 +1047,21 @@ document.body.appendChild(div);
 function changerLangue(l){langueActuelle=l;speechSynthesis.cancel();document.getElementById('presTitre').textContent=textes[l].titre;var p=document.getElementById('presTexte');p.textContent=textes[l].texte;p.style.direction=(l=='ar')?'rtl':'ltr';p.style.textAlign=(l=='ar')?'right':'left';}
 function ecouterPres(){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(textes[langueActuelle].texte);u.lang=textes[langueActuelle].lang;u.rate=0.9;speechSynthesis.speak(u);}
 changerLangue('fr');
+</script><script>
+var presAudio = new Audio("WhatsApp%20Ptt%202026-12-25%20at%2013.15.15.ogg");
+function presParler(){
+  speechSynthesis.cancel();
+  presAudio.pause();
+  if(presActuelle === "fr"){
+    presAudio.currentTime = 0;
+    presAudio.play();
+    return;
+  }
+  var p = presTextes[presActuelle];
+  var u = new SpeechSynthesisUtterance(p.texte);
+  u.lang = p.voix;
+  u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
 </script></body>
 </html>
