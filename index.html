@@ -818,5 +818,25 @@ Object.keys(textesCycles).forEach(nom => {
     });
   }
 });
+</script><script>
+textesCycles["Formation coranique"] = `📖 La formation coranique
+
+C'est la première étape, avant d'entrer au primaire.
+
+L'enfant apprend d'abord à lire le Saint Coran, puis il commence à le mémoriser, encadré par nos maîtres coraniques.
+
+Une fois cette base solide acquise, il entre au primaire avec une bonne avance.`;
+
+const carteCoran = [...document.querySelectorAll("div,section,article,li,a")]
+  .filter(el => el.textContent.includes("Formation coranique") && el.textContent.includes("Cliquez pour voir"))
+  .sort((a,b) => a.textContent.length - b.textContent.length)[0];
+
+if (carteCoran) {
+  carteCoran.style.cursor = "pointer";
+  carteCoran.addEventListener("click", () => {
+    document.getElementById("texteCycle").textContent = textesCycles["Formation coranique"];
+    fondCycle.style.display = "block";
+  });
+}
 </script></body>
 </html>
