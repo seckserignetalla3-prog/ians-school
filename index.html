@@ -932,5 +932,14 @@ document.querySelectorAll('h1,h2,h3').forEach(function(h){
  if(t.includes('contact'))h.id='contact';
 });
 document.documentElement.style.scrollBehavior='smooth';
+</script><script>
+var audio=new Audio('https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/36.mp3');
+audio.loop=true;
+var btn=document.createElement('button');
+btn.textContent='🔊 Écouter Ya-Sin';
+btn.style.cssText='position:fixed;bottom:90px;right:20px;background:#0b6e4f;color:#fff;border:none;padding:14px 18px;border-radius:30px;font-size:15px;font-weight:bold;z-index:9999;box-shadow:0 3px 8px rgba(0,0,0,.4);cursor:pointer';
+document.body.appendChild(btn);
+btn.onclick=function(e){e.stopPropagation();if(audio.paused){audio.play();btn.textContent='🔇 Arrêter';}else{audio.pause();btn.textContent='🔊 Écouter Ya-Sin';}};
+document.addEventListener('click',function premier(){if(audio.paused){audio.play();btn.textContent='🔇 Arrêter';}document.removeEventListener('click',premier);});
 </script></body>
 </html>
