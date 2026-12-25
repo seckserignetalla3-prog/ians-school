@@ -968,5 +968,14 @@ setInterval(function(){
   }
  });
 },500);
+</script><script>
+setInterval(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.includes('عربي')||b.textContent.includes('Français')||b.textContent.includes('Ya-Sin')||b.textContent.includes('Arrêter')){
+   b.style.fontSize='12px';
+   b.style.padding='8px 12px';
+  }
+ });
+},500);
 </script></body>
 </html>
