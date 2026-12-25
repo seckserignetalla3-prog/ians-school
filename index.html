@@ -724,5 +724,99 @@ setTimeout(function(){document.querySelectorAll(".cfee-barre").forEach(function(
     });
   },500);
 })();
+</script><script>
+const textesCycles = {
+  "Primaire": `📚 Le cycle primaire
+
+Le cycle primaire, du CI au CM2, constitue une étape essentielle dans la construction intellectuelle, morale et religieuse de l’enfant.
+
+Nos enseignants accompagnent chaque élève dans l’apprentissage de la lecture, de l’écriture, du calcul, de la langue arabe et des connaissances fondamentales.
+
+Une attention particulière est accordée à la discipline, à la mémorisation du Saint Coran, au respect et à l’éducation islamique.
+
+Nous encourageons chaque enfant à développer ses capacités, à prendre confiance en lui et à donner le meilleur de lui-même.
+
+Notre ambition est de construire aujourd’hui les bases de sa réussite de demain.`,
+  "Moyen": `📖 Le cycle moyen
+
+De la sixième à la troisième, l’élève approfondit ses connaissances et développe progressivement son autonomie intellectuelle.
+
+Nos enseignants assurent un suivi pédagogique régulier, organisent des évaluations et accompagnent les élèves dans la préparation du BFEM.
+
+À cette étape, nous insistons sur la méthode de travail, la responsabilité, la persévérance et la confiance en soi.
+
+Chaque élève est encouragé à croire en ses capacités et à comprendre que les difficultés ne sont pas des obstacles définitifs, mais des occasions de progresser.
+
+Avec du travail, de la discipline et de la détermination, chaque élève peut atteindre l’excellence.`,
+  "Secondaire": `🎓 Le cycle secondaire
+
+De la Seconde à la Terminale, notre établissement prépare les élèves à la réussite au baccalauréat et à la poursuite des études supérieures.
+
+Les enseignants accompagnent les élèves à travers des cours approfondis, des exercices pratiques, des devoirs et des évaluations régulières.
+
+Une attention particulière est accordée à l’orientation scolaire, au projet professionnel et à la préparation des examens.
+
+Nous encourageons nos élèves à avoir de grandes ambitions, à cultiver l’esprit de recherche et à devenir des citoyens responsables, capables de contribuer au développement de leur société.
+
+Le baccalauréat n’est pas une fin, mais une porte ouverte vers un avenir plein de possibilités.`,
+  "Taekwondo": `🥋 Le taekwondo
+
+Le taekwondo occupe une place importante dans l’éducation physique et morale de nos élèves.
+
+À travers les entraînements, les enfants développent leur force physique, leur souplesse, leur maîtrise de soi et leur confiance en eux.
+
+Encadrés par leurs formateurs, ils apprennent progressivement les techniques, les règles et les valeurs fondamentales de cette discipline :
+
+• Le respect.
+• La discipline.
+• Le courage.
+• La persévérance.
+• La maîtrise de soi.
+• L’esprit sportif.
+
+Les élèves sont encouragés à repousser leurs limites, à participer aux compétitions et à représenter dignement leur établissement.
+
+Le taekwondo forme non seulement des sportifs, mais aussi des hommes et des femmes disciplinés, courageux et responsables.`,
+  "Informatique": `💻 L’informatique
+
+Dans un monde de plus en plus numérique, l’informatique constitue un outil indispensable à la formation de nos élèves.
+
+Notre établissement accompagne progressivement les apprenants dans la découverte et la maîtrise des technologies numériques.
+
+Ils apprennent notamment à :
+
+• Utiliser un ordinateur.
+• Maîtriser les outils bureautiques.
+• Effectuer des recherches sur Internet.
+• Découvrir les bases de la programmation.
+• Développer leur créativité numérique.
+• Utiliser Internet de manière responsable.
+
+L’apprentissage est adapté au niveau de chaque élève, afin de lui permettre de progresser à son rythme.
+
+Nous voulons préparer une génération capable de comprendre, de maîtriser et de contribuer aux innovations technologiques de demain.`
+};
+
+const fondCycle = document.createElement("div");
+fondCycle.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;padding:20px;overflow:auto";
+fondCycle.innerHTML = `<div style="background:#fff;max-width:600px;margin:40px auto;padding:25px;border-radius:15px;position:relative">
+<button id="fermerCycle" style="position:absolute;top:10px;right:15px;font-size:22px;background:none;border:none;cursor:pointer">✕</button>
+<div id="texteCycle" style="white-space:pre-line;line-height:1.7;font-size:17px"></div></div>`;
+document.body.appendChild(fondCycle);
+document.getElementById("fermerCycle").onclick = () => fondCycle.style.display = "none";
+fondCycle.onclick = e => { if (e.target === fondCycle) fondCycle.style.display = "none"; };
+
+Object.keys(textesCycles).forEach(nom => {
+  const cartes = [...document.querySelectorAll("div,section,article,li,a")]
+    .filter(el => el.textContent.includes(nom) && el.textContent.includes("Cliquez pour voir"))
+    .sort((a,b) => a.textContent.length - b.textContent.length);
+  if (cartes[0]) {
+    cartes[0].style.cursor = "pointer";
+    cartes[0].addEventListener("click", () => {
+      document.getElementById("texteCycle").textContent = textesCycles[nom];
+      fondCycle.style.display = "block";
+    });
+  }
+});
 </script></body>
 </html>
