@@ -412,5 +412,41 @@ document.getElementById("graphique-cfee").innerHTML=resultatsCFEE.map(function(r
 }).join("");
 setTimeout(function(){document.querySelectorAll(".cfee-barre").forEach(function(b){b.style.width=b.dataset.largeur+"%";});},300);
 </script>
-</script></body>
+  <script>
+(function(){
+  function trouverCarte(texte){
+    const els=[...document.querySelectorAll('div,span,p,strong')];
+    const el=els.find(e=>e.children.length===0 && e.textContent.trim()===texte);
+    return el ? el.parentElement : null;
+  }
+  const carteBFEM=trouverCarte('Réussite au BFEM');
+  const carteBAC=trouverCarte('Réussite au BAC');
+  const section=document.querySelector('.cfee-section');
+  if(!carteBFEM || !section) return;
+  section.style.display='none';
+  function preparer(carte,icone,nouveauTexte){
+    carte.querySelectorAll('*').forEach(function(e){
+      if(e.children.length===0 && e.textContent.trim()==='100%') e.textContent=icone;
+      if(e.children.length===0 && e.textContent.includes('Réussite au')) e.textContent=nouveauTexte+' 👆';
+    });
+    carte.style.cursor='pointer';
+  }
+  const carteCFEE=carteBFEM.cloneNode(true);
+  carteBFEM.parentElement.insertBefore(carteCFEE,carteBFEM);
+  preparer(carteCFEE,'🏆','Taux de réussite au CFEE');
+  preparer(carteBFEM,'📊','Taux de réussite au BFEM');
+  if(carteBAC) preparer(carteBAC,'🎓','Taux de réussite au BAC');
+  carteCFEE.onclick=function(){
+    section.style.display='block';
+    section.scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){
+      document.querySelectorAll('.cfee-barre').forEach(function(b){b.style.width=b.dataset.largeur+'%';});
+    },300);
+  };
+  carteBFEM.onclick=function(){alert('Taux de réussite au BFEM : les résultats arrivent bientôt.');};
+  if(carteBAC) carteBAC.onclick=function(){alert('Taux de réussite au BAC : les résultats arrivent bientôt.');};
+})();
+</script>
+</script>
+</body>
 </html>
