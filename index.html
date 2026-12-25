@@ -383,5 +383,34 @@ document.querySelectorAll('button').forEach(function(b){
     b.onclick = function(){ zoomSite -= 10; document.body.style.zoom = zoomSite + '%'; };
   }
 });
+  <section class="cfee-section">
+  <h2>🏆 Résultats au CFEE</h2>
+  <p class="cfee-texte">Notre établissement affiche des résultats remarquables au CFEE. Depuis sa première promotion jusqu'en 2026, toutes les promotions ont enregistré un taux de réussite de <strong>100 %</strong>, à l'exception de celle de 2022, qui a obtenu environ <strong>60 %</strong>.</p>
+  <p class="cfee-texte">Ces résultats témoignent de la qualité de notre enseignement, du dévouement de nos enseignants et de l'engagement de nos élèves.</p>
+  <div id="graphique-cfee"></div>
+  <div class="cfee-bilan">⭐ Bilan : 9 promotions sur 10 ont obtenu 100 % de réussite</div>
+</section>
+<style>
+.cfee-section{max-width:850px;margin:40px auto;padding:30px 20px;font-family:Arial,sans-serif;background:linear-gradient(180deg,#f4fbf7,#ffffff);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.12);}
+.cfee-section h2{text-align:center;color:#0b6e4f;font-size:32px;margin-bottom:15px;}
+.cfee-texte{text-align:center;color:#333;line-height:1.6;}
+.cfee-ligne{display:flex;align-items:center;gap:12px;margin:12px 0;}
+.cfee-annee{width:115px;text-align:right;font-weight:bold;color:#222;}
+.cfee-barre-fond{flex:1;height:28px;background:#e8e8e8;border-radius:30px;overflow:hidden;}
+.cfee-barre{height:100%;width:0;border-radius:30px;transition:width 1.2s ease;}
+.cfee-vert{background:linear-gradient(90deg,#0b6e4f,#19b37b);}
+.cfee-orange{background:linear-gradient(90deg,#e67e22,#f5a623);}
+.cfee-pourcent{width:55px;font-weight:bold;font-size:17px;}
+.cfee-bilan{margin-top:25px;text-align:center;background:#0b6e4f;color:white;padding:15px;border-radius:15px;font-weight:bold;font-size:18px;}
+@media(max-width:600px){.cfee-annee{width:85px;font-size:14px;}.cfee-section h2{font-size:25px;}}
+</style>
+<script>
+const resultatsCFEE=[["1re promotion",100],["2017",100],["2019",100],["2020",100],["2021",100],["2022",60],["2023",100],["2024",100],["2025",100],["2026",100]];
+document.getElementById("graphique-cfee").innerHTML=resultatsCFEE.map(function(r){
+  const vert=r[1]===100;
+  return '<div class="cfee-ligne"><span class="cfee-annee">'+r[0]+'</span><div class="cfee-barre-fond"><div class="cfee-barre '+(vert?"cfee-vert":"cfee-orange")+'" data-largeur="'+r[1]+'"></div></div><span class="cfee-pourcent" style="color:'+(vert?"#0b6e4f":"#e67e22")+'">'+(vert?"100%":"≈60%")+'</span></div>';
+}).join("");
+setTimeout(function(){document.querySelectorAll(".cfee-barre").forEach(function(b){b.style.width=b.dataset.largeur+"%";});},300);
+</script>
 </script></body>
 </html>
