@@ -989,5 +989,16 @@ setInterval(function(){
   }
  });
 },300);
+</script><script>
+setInterval(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.includes('عربي')||b.textContent.includes('Français')){
+   b.style.setProperty('top','auto','important');
+   b.style.setProperty('bottom','90px','important');
+   b.style.setProperty('left','15px','important');
+   b.style.setProperty('right','auto','important');
+  }
+ });
+},300);
 </script></body>
 </html>
