@@ -1318,5 +1318,23 @@ setInterval(function(){
     }
   });
 },500);
+</script><script>
+// Bouton Écouter : touche = ta voix, touche encore = arrêt
+var maVoix=new Audio("presentation.ogg");
+document.querySelectorAll("button").forEach(function(b){
+  if(b.textContent.includes("Écouter")){
+    b.textContent="🔊 Écouter";
+    b.onclick=function(){
+      if(maVoix.paused){
+        maVoix.play();
+        b.textContent="⏸️ Arrêter";
+      }else{
+        maVoix.pause();
+        b.textContent="🔊 Écouter";
+      }
+    };
+    maVoix.onended=function(){b.textContent="🔊 Écouter";};
+  }
+});
 </script></body>
 </html>
