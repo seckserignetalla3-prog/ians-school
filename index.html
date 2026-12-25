@@ -892,5 +892,17 @@ document.querySelectorAll("div").forEach(carte => {
     carte.addEventListener("mouseleave", () => carte.style.transform = "none");
   }
 });
+</script><script>
+document.querySelectorAll('p').forEach(function(p){
+ if(p.textContent.includes('fondée en 2007') && p.textContent.length>300){
+  var suite=p.textContent.slice(220);
+  p.textContent=p.textContent.slice(0,220)+'... ';
+  var b=document.createElement('button');
+  b.textContent='Lire la suite';
+  b.style.cssText='background:#0b6e4f;color:#fff;border:none;padding:8px 16px;border-radius:20px;cursor:pointer';
+  b.onclick=function(){p.textContent=p.textContent.replace('... ','')+suite;b.remove()};
+  p.appendChild(b);
+ }
+});
 </script></body>
 </html>
