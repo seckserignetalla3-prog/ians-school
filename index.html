@@ -1111,5 +1111,36 @@ function pLangue(l){pActuelle=l;document.getElementById("pTitre").textContent=pT
 function pEcouter(){pStop();if(pActuelle==="fr"){pAudio.currentTime=0;pAudio.play();return;}var u=new SpeechSynthesisUtterance(pTextes[pActuelle].texte);u.lang=pTextes[pActuelle].voix;u.rate=0.9;speechSynthesis.speak(u);}
 function pStop(){speechSynthesis.cancel();pAudio.pause();}
 document.getElementById("pTexte").textContent=pTextes.fr.texte;
+</script><script>
+// Remettre l'ancienne présentation et enlever celle du bas
+document.querySelectorAll("section,div").forEach(function(e){e.style.display="";});
+if(typeof boite!=="undefined") boite.remove();
+
+var vieuxBouton=null;
+document.querySelectorAll("button").forEach(function(b){
+  if(b.textContent.includes("Écouter la présentation")) vieuxBouton=b;
+});
+if(vieuxBouton){
+  var zone=vieuxBouton.closest("section")||vieuxBouton.parentElement;
+  var para=null;
+  zone.querySelectorAll("p").forEach(function(p){
+    if(!para||p.textContent.length>para.textContent.length) para=p;
+  });
+  var ligne=document.createElement("div");
+  ligne.style.cssText="display:flex;gap:5px;justify-content:center;margin:15px 0";
+  ligne.innerHTML=`
+  <button onclick="pLangue2('fr')" style="flex:1;padding:12px 2px">🇫🇷 Français</button>
+  <button onclick="pLangue2('ar')" style="flex:1;padding:12px 2px">🇸🇦 عربي</button>
+  <button onclick="pLangue2('wo')" style="flex:1;padding:12px 2px">🇸🇳 Wolof</button>
+  <button onclick="pLangue2('en')" style="flex:1;padding:12px 2px">🇬🇧 English</button>`;
+  vieuxBouton.parentElement.insertBefore(ligne,vieuxBouton);
+  vieuxBouton.textContent="🔊 Écouter";
+  vieuxBouton.onclick=function(){pEcouter();};
+  window.pLangue2=function(l){
+    pActuelle=l;
+    if(para) para.textContent=pTextes[l].texte;
+    pEcouter();
+  };
+}
 </script></body>
 </html>
