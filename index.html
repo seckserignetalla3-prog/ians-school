@@ -616,5 +616,48 @@ setTimeout(function(){document.querySelectorAll(".cfee-barre").forEach(function(
     if(carteBAC) carteBAC.onclick=function(){alert('Taux de réussite au BAC : les résultats arrivent bientôt.');};
   },500);
 })();
+</script>
+<script>
+(function(){
+  const resultats=[
+    ['1ère promotion - 2015',100],['2ème promotion - 2017',100],
+    ['3ème promotion - 2018',100],['4ème promotion - 2019',100],
+    ['5ème promotion - 2020',100],['6ème promotion - 2021',100],
+    ['7ème promotion - 2022',60],['8ème promotion - 2023',100],
+    ['9ème promotion - 2024',100],['10ème promotion - 2025',100],
+    ['11ème promotion - 2026',100]
+  ];
+  let essais=0;
+  const minuteur=setInterval(function(){
+    essais++;
+    const carte=document.getElementById('carte-cfee');
+    if(!carte){if(essais>40)clearInterval(minuteur);return;}
+    clearInterval(minuteur);
+    const section=document.querySelector('.cfee-section');
+    if(section) section.style.display='none';
+    const fond=document.createElement('div');
+    fond.style.cssText='display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;overflow-y:auto;padding:20px';
+    let html='<div style="max-width:700px;margin:30px auto;background:white;border-radius:15px;padding:25px;font-family:Arial;position:relative">'
+      +'<button id="fermer-cfee" style="position:absolute;top:10px;right:15px;border:none;background:#0b6e4f;color:white;width:35px;height:35px;border-radius:50%;font-size:18px;cursor:pointer">✕</button>'
+      +'<h2>🏆 Résultats au CFEE</h2>';
+    resultats.forEach(function(r){
+      const texte=(r[1]===60?'environ 60%':'100%');
+      html+='<p><strong>'+r[0]+' :</strong> '+texte+'</p>'
+        +'<div style="background:#e5e7eb;border-radius:10px;height:22px;margin-bottom:15px">'
+        +'<div class="barre-fenetre" data-largeur="'+r[1]+'" style="width:0;height:100%;background:#0b6e4f;border-radius:10px;transition:width 1.5s"></div></div>';
+    });
+    html+='</div>';
+    fond.innerHTML=html;
+    document.body.appendChild(fond);
+    carte.onclick=function(){
+      fond.style.display='block';
+      setTimeout(function(){
+        fond.querySelectorAll('.barre-fenetre').forEach(function(b){b.style.width=b.dataset.largeur+'%';});
+      },300);
+    };
+    fond.querySelector('#fermer-cfee').onclick=function(){fond.style.display='none';};
+    fond.onclick=function(e){if(e.target===fond)fond.style.display='none';};
+  },500);
+})();
 </script></body>
 </html>
