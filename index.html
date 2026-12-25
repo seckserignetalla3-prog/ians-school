@@ -1268,5 +1268,20 @@ setInterval(function(){
     }
   });
 },300);
+</script><script>
+// Faire apparaître le texte du menu dans la bande blanche
+setInterval(function(){
+  document.querySelectorAll("header a, nav a, a").forEach(function(a){
+    if(["Accueil","Présentation","Formations","Formation","Contact"].includes(a.textContent.trim())){
+      a.style.color="#14532d";
+      a.style.opacity="1";
+      a.style.visibility="visible";
+      a.style.display="inline-block";
+      a.style.margin="0 10px";
+      a.style.fontWeight="bold";
+      a.style.textDecoration="none";
+    }
+  });
+},300);
 </script></body>
 </html>
