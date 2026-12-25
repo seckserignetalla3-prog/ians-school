@@ -904,5 +904,20 @@ document.querySelectorAll('p').forEach(function(p){
   p.appendChild(b);
  }
 });
+</script><script>
+var caches=[];
+document.querySelectorAll('p').forEach(function(p){
+ var t=p.textContent.trim();
+ if(t.startsWith('Chaque année')||t.startsWith('Au-delà')||t.startsWith('Depuis près')){
+  p.style.display='none';caches.push(p);
+ }
+});
+if(caches.length){
+ var b=document.createElement('button');
+ b.textContent='Lire la suite';
+ b.style.cssText='background:#0b6e4f;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;margin:10px 0';
+ b.onclick=function(){caches.forEach(function(p){p.style.display='block'});b.remove()};
+ caches[0].parentNode.insertBefore(b,caches[0]);
+}
 </script></body>
 </html>
