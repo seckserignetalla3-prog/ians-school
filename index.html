@@ -1155,5 +1155,17 @@ document.querySelectorAll("button").forEach(function(b){
     b.onclick=function(){pActuelle="fr";pEcouter();};
   }
 });
+</script><script>
+// Garder une seule présentation : la première
+if(typeof boite!=="undefined") boite.remove();
+var presentations=[];
+document.querySelectorAll("section").forEach(function(s){
+  if(s.textContent.includes("Écouter")||s.textContent.includes("Présentation")){
+    presentations.push(s);
+  }
+});
+presentations.forEach(function(s,i){
+  if(i>0) s.remove();
+});
 </script></body>
 </html>
