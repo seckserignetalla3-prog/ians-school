@@ -1336,5 +1336,14 @@ document.querySelectorAll("button").forEach(function(b){
     maVoix.onended=function(){b.textContent="🔊 Écouter";};
   }
 });
+</script><script>
+// Annuler la dernière étape (la voix)
+if(typeof maVoix!=="undefined"){maVoix.pause();maVoix.src="";}
+document.querySelectorAll("button").forEach(function(b){
+  if(b.textContent.includes("Écouter")||b.textContent.includes("Arrêter")){
+    b.textContent="🔊 Écouter";
+    b.onclick=function(){pActuelle="fr";pEcouter();};
+  }
+});
 </script></body>
 </html>
