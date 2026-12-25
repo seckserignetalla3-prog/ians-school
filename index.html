@@ -838,5 +838,31 @@ if (carteCoran) {
     fondCycle.style.display = "block";
   });
 }
+</script><script>
+const actualites = [
+  {
+    date: "25 décembre 2026",
+    titre: "🎉 Bienvenue sur notre application",
+    texte: "Retrouvez ici les événements, les résultats et les informations importantes de IANS SCHOOL."
+  },
+  {
+    date: "",
+    titre: "🏆 Résultats",
+    texte: "Écris ici les nouveaux résultats de l'établissement."
+  }
+];
+
+const sectionActu = document.createElement("section");
+sectionActu.style.cssText = "max-width:900px;margin:40px auto;padding:20px;font-family:Arial,sans-serif";
+sectionActu.innerHTML = `<h2 style="text-align:center">📢 Actualités et événements</h2>` +
+  actualites.map(a => `
+    <div style="background:#fff;border-radius:15px;padding:20px;margin:15px 0;box-shadow:0 2px 10px rgba(0,0,0,.1)">
+      <small style="color:#888">${a.date}</small>
+      <h3 style="margin:8px 0">${a.titre}</h3>
+      <p style="line-height:1.7;margin:0">${a.texte}</p>
+    </div>`).join("");
+
+const pied = document.querySelector("footer");
+if (pied) pied.before(sectionActu); else document.body.appendChild(sectionActu);
 </script></body>
 </html>
