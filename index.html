@@ -1072,5 +1072,44 @@ button[onclick*="presLangue"]{
   box-sizing:border-box;
   white-space:nowrap;
 }
-</style></body>
+</style><script>
+// Cacher les anciennes présentations
+document.querySelectorAll("button").forEach(function(b){
+  if(b.textContent.includes("Écouter la présentation")){
+    var s=b.closest("section")||b.parentElement;
+    if(s) s.style.display="none";
+  }
+});
+var ancien=document.getElementById("presTitre");
+if(ancien && ancien.parentElement) ancien.parentElement.style.display="none";
+
+// Nouvelle présentation unique
+var boite=document.createElement("div");
+boite.style.cssText="background:white;border-radius:15px;padding:20px;margin:20px auto;max-width:800px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.1)";
+boite.innerHTML=`
+<h2 id="pTitre">Présentation de l'Institut</h2>
+<div style="display:flex;gap:5px;justify-content:center">
+<button onclick="pLangue('fr')" style="flex:1;padding:12px 2px">🇫🇷 Français</button>
+<button onclick="pLangue('ar')" style="flex:1;padding:12px 2px">🇸🇦 عربي</button>
+<button onclick="pLangue('wo')" style="flex:1;padding:12px 2px">🇸🇳 Wolof</button>
+<button onclick="pLangue('en')" style="flex:1;padding:12px 2px">🇬🇧 English</button>
+</div>
+<p id="pTexte" style="text-align:left;line-height:1.7"></p>
+<button onclick="pEcouter()" style="padding:12px 25px">🔊 Écouter</button>
+<button onclick="pStop()" style="padding:12px 25px">⏹ Arrêter</button>`;
+document.body.appendChild(boite);
+
+var pActuelle="fr";
+var pAudio=new Audio("WhatsApp%20Ptt%202026-12-25%20at%2013.15.15.ogg");
+var pTextes={
+fr:{titre:"Présentation de l'Institut",voix:"fr-FR",texte:"L'Institut Islamique Al Imam Ahmadou Ndack Seck est un établissement d'enseignement islamique et général situé à Thiénaba. Il accueille les enfants pour l'apprentissage du Coran, de la langue arabe, du français et des matières générales, dans un cadre de discipline, de respect et de valeurs islamiques."},
+ar:{titre:"تقديم المعهد",voix:"ar-SA",texte:"المعهد الإسلامي الإمام أحمدو نداك سيك هو مؤسسة للتعليم الإسلامي والعام تقع في تيينابا. يستقبل الأطفال لتعلم القرآن الكريم واللغة العربية والفرنسية والمواد العامة، في إطار من الانضباط والاحترام والقيم الإسلامية."},
+wo:{titre:"Tàggat bu Daara ji",voix:"fr-FR",texte:"Institut Islamique Al Imam Ahmadou Ndack Seck daara la bu nekk Thiénaba. Dafa jàngal xale yi Alxuraan, làkk araab, faranse ak yeneen jàng, ci biir yar, worma ak njàngale yu Islam."},
+en:{titre:"Presentation of the Institute",voix:"en-US",texte:"The Islamic Institute Al Imam Ahmadou Ndack Seck is an Islamic and general education school located in Thienaba. It welcomes children to learn the Quran, Arabic, French and general subjects, in a framework of discipline, respect and Islamic values."}
+};
+function pLangue(l){pActuelle=l;document.getElementById("pTitre").textContent=pTextes[l].titre;document.getElementById("pTexte").textContent=pTextes[l].texte;pEcouter();}
+function pEcouter(){pStop();if(pActuelle==="fr"){pAudio.currentTime=0;pAudio.play();return;}var u=new SpeechSynthesisUtterance(pTextes[pActuelle].texte);u.lang=pTextes[pActuelle].voix;u.rate=0.9;speechSynthesis.speak(u);}
+function pStop(){speechSynthesis.cancel();pAudio.pause();}
+document.getElementById("pTexte").textContent=pTextes.fr.texte;
+</script></body>
 </html>
