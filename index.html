@@ -864,5 +864,15 @@ sectionActu.innerHTML = `<h2 style="text-align:center">📢 Actualités et évé
 
 const pied = document.querySelector("footer");
 if (pied) pied.before(sectionActu); else document.body.appendChild(sectionActu);
+</script><script>
+[...sectionActu.querySelectorAll("div")].forEach((carte, i) => {
+  carte.style.cursor = "pointer";
+  carte.insertAdjacentHTML("beforeend", `<p style="color:#1a7f37;font-weight:bold;margin-top:10px">Cliquez pour voir 👆</p>`);
+  carte.addEventListener("click", () => {
+    document.getElementById("texteCycle").textContent =
+      actualites[i].titre + "\n\n" + actualites[i].date + "\n\n" + actualites[i].texte;
+    fondCycle.style.display = "block";
+  });
+});
 </script></body>
 </html>
