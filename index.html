@@ -1216,5 +1216,22 @@ setInterval(function(){
     if(r.top<120 && r.width>200) e.remove();
   });
 },300);
+</script><script>
+// Éliminer la barre blanche et Fermer en haut
+setInterval(function(){
+  document.querySelectorAll("button,a,span,div").forEach(function(e){
+    if(e.textContent.trim()==="✕ Fermer"||e.textContent.trim()==="× Fermer"||e.textContent.trim()==="Fermer"){
+      var bloc=e;
+      while(bloc.parentElement && bloc.parentElement!==document.body){
+        bloc=bloc.parentElement;
+      }
+      bloc.remove();
+    }
+  });
+  document.querySelectorAll("input").forEach(function(e){
+    var r=e.getBoundingClientRect();
+    if(r.top<120 && r.width>200) e.remove();
+  });
+},300);
 </script></body>
 </html>
