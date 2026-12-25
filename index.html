@@ -498,5 +498,59 @@ setTimeout(function(){document.querySelectorAll(".cfee-barre").forEach(function(
   carteBFEM.onclick=function(){alert('Taux de réussite au BFEM : les résultats arrivent bientôt.');};
   if(carteBAC) carteBAC.onclick=function(){alert('Taux de réussite au BAC : les résultats arrivent bientôt.');};
 })();
+</script>
+<script>
+(function(){
+  let essais=0;
+  const minuteur=setInterval(function(){
+    essais++;
+    if(document.getElementById('carte-cfee') || essais>40){clearInterval(minuteur);return;}
+    function normaliser(t){return t.replace(/\s+/g,' ').trim();}
+    function trouverCarte(mot){
+      const els=[...document.querySelectorAll('div,span,p,strong,li')];
+      let el=els.filter(e=>normaliser(e.textContent).includes(mot))
+                .sort((a,b)=>a.textContent.length-b.textContent.length)[0];
+      if(!el) return null;
+      while(el.parentElement && el.parentElement.children.length<4){
+        el=el.parentElement;
+      }
+      return el;
+    }
+    const carteBFEM=trouverCarte('Réussite au BFEM');
+    const carteBAC=trouverCarte('Réussite au BAC');
+    const section=document.querySelector('.cfee-section');
+    if(!carteBFEM || !section) return;
+    clearInterval(minuteur);
+    section.style.display='none';
+    function remplacerTexte(carte,ancien,nouveau){
+      const marche=document.createTreeWalker(carte,NodeFilter.SHOW_TEXT);
+      let n;
+      while(n=marche.nextNode()){
+        if(n.textContent.includes(ancien)) n.textContent=n.textContent.replace(ancien,nouveau);
+      }
+    }
+    const carteCFEE=carteBFEM.cloneNode(true);
+    carteCFEE.id='carte-cfee';
+    remplacerTexte(carteCFEE,'100%','🏆');
+    remplacerTexte(carteCFEE,'Réussite au BFEM','Taux de réussite au CFEE 👆');
+    carteBFEM.parentElement.insertBefore(carteCFEE,carteBFEM);
+    remplacerTexte(carteBFEM,'100%','📊');
+    remplacerTexte(carteBFEM,'Réussite au BFEM','Taux de réussite au BFEM 👆');
+    if(carteBAC){
+      remplacerTexte(carteBAC,'100%','🎓');
+      remplacerTexte(carteBAC,'Réussite au BAC','Taux de réussite au BAC 👆');
+    }
+    [carteCFEE,carteBFEM,carteBAC].forEach(function(c){if(c)c.style.cursor='pointer';});
+    carteCFEE.onclick=function(){
+      section.style.display='block';
+      section.scrollIntoView({behavior:'smooth'});
+      setTimeout(function(){
+        document.querySelectorAll('.cfee-barre').forEach(function(b){b.style.width=b.dataset.largeur+'%';});
+      },300);
+    };
+    carteBFEM.onclick=function(){alert('Taux de réussite au BFEM : les résultats arrivent bientôt.');};
+    if(carteBAC) carteBAC.onclick=function(){alert('Taux de réussite au BAC : les résultats arrivent bientôt.');};
+  },500);
+})();
 </script></body>
 </html>
