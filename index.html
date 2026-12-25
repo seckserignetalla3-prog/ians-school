@@ -1233,5 +1233,18 @@ setInterval(function(){
     if(r.top<120 && r.width>200) e.remove();
   });
 },300);
+</script><script>
+// Éliminer la liste Réussite au Bac à l'entrée
+setInterval(function(){
+  document.querySelectorAll("div,section").forEach(function(e){
+    if(e.textContent.includes("Bac 2018, première promotion")){
+      var bloc=e;
+      while(bloc.parentElement && bloc.parentElement!==document.body){
+        bloc=bloc.parentElement;
+      }
+      bloc.remove();
+    }
+  });
+},300);
 </script></body>
 </html>
