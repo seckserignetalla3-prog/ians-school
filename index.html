@@ -1304,5 +1304,19 @@ setInterval(function(){
     }
   });
 },300);
+</script><script>
+// Garder seulement la présentation du haut
+setInterval(function(){
+  var boutons=[];
+  document.querySelectorAll("button").forEach(function(b){
+    if(b.textContent.includes("Écouter")) boutons.push(b);
+  });
+  boutons.forEach(function(b,i){
+    if(i>0){
+      var bloc=b.closest("section")||b.parentElement.parentElement;
+      if(bloc && bloc!==document.body) bloc.remove();
+    }
+  });
+},500);
 </script></body>
 </html>
