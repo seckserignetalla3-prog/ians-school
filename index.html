@@ -1183,5 +1183,21 @@ document.querySelectorAll("header,nav,div").forEach(function(e){
     e.style.background="#fff";
   }
 });
+</script><script>
+// Effacer seulement l'image avec Fermer
+setInterval(function(){
+  document.querySelectorAll("button,a,div,span").forEach(function(e){
+    if(e.textContent.trim()==="✕ Fermer"||e.textContent.trim()==="Fermer"||e.textContent.trim()==="× Fermer"){
+      var bloc=e;
+      for(var i=0;i<5;i++){
+        if(bloc.parentElement && bloc.parentElement!==document.body){
+          bloc=bloc.parentElement;
+          if(getComputedStyle(bloc).position==="fixed") break;
+        }
+      }
+      bloc.remove();
+    }
+  });
+},500);
 </script></body>
 </html>
