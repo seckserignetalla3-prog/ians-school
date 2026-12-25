@@ -958,5 +958,15 @@ s.src='https://translate.google.com/translate_a/element.js?cb=initTrad';
 document.body.appendChild(s);
 function initTrad(){new google.translate.TranslateElement({pageLanguage:'fr',includedLanguages:'ar'},'google_translate_element');}
 var div=document.createElement('div');div.id='google_translate_element';div.style.display='none';document.body.appendChild(div);
+</script><script>
+setInterval(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.includes('عربي')||b.textContent.includes('Français')){
+   b.style.bottom='auto';
+   b.style.top='75px';
+   b.style.left='15px';
+  }
+ });
+},500);
 </script></body>
 </html>
