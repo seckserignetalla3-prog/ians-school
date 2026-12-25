@@ -977,5 +977,17 @@ setInterval(function(){
   }
  });
 },500);
+</script><script>
+setInterval(function(){
+ document.querySelectorAll('button').forEach(function(b){
+  if(b.textContent.includes('عربي')||b.textContent.includes('Français')||b.textContent.includes('Ya-Sin')||b.textContent.includes('Arrêter')){
+   b.style.setProperty('font-size','10px','important');
+   b.style.setProperty('padding','5px 8px','important');
+   b.style.setProperty('border-radius','20px','important');
+   b.style.setProperty('width','auto','important');
+   b.style.setProperty('min-width','0','important');
+  }
+ });
+},300);
 </script></body>
 </html>
