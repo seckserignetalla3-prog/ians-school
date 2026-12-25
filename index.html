@@ -1142,5 +1142,18 @@ if(vieuxBouton){
     pEcouter();
   };
 }
+</script><script>
+// Tout remettre comme avant, seulement français
+document.querySelectorAll("section,div").forEach(function(e){e.style.display="";});
+if(typeof boite!=="undefined") boite.remove();
+document.querySelectorAll("button").forEach(function(b){
+  if(b.textContent.includes("🇫🇷")||b.textContent.includes("🇸🇦")||b.textContent.includes("🇸🇳")||b.textContent.includes("🇬🇧")){
+    b.remove();
+  }
+  if(b.textContent.trim()==="🔊 Écouter"){
+    b.textContent="Écouter la présentation";
+    b.onclick=function(){pActuelle="fr";pEcouter();};
+  }
+});
 </script></body>
 </html>
