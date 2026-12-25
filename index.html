@@ -941,5 +941,22 @@ btn.style.cssText='position:fixed;bottom:90px;right:20px;background:#0b6e4f;colo
 document.body.appendChild(btn);
 btn.onclick=function(e){e.stopPropagation();if(audio.paused){audio.play();btn.textContent='🔇 Arrêter';}else{audio.pause();btn.textContent='🔊 Écouter Ya-Sin';}};
 document.addEventListener('click',function premier(){if(audio.paused){audio.play();btn.textContent='🔇 Arrêter';}document.removeEventListener('click',premier);});
+</script><script>
+var trad=document.createElement('button');
+var enArabe=document.cookie.includes('/ar');
+trad.textContent=enArabe?'🇫🇷 Français':'🇸🇦 عربي';
+trad.style.cssText='position:fixed;bottom:90px;left:20px;background:#b8860b;color:#fff;border:none;padding:14px 18px;border-radius:30px;font-size:15px;font-weight:bold;z-index:9999;box-shadow:0 3px 8px rgba(0,0,0,.4);cursor:pointer';
+document.body.appendChild(trad);
+trad.onclick=function(e){
+ e.stopPropagation();
+ if(enArabe){document.cookie='googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';}
+ else{document.cookie='googtrans=/fr/ar;path=/';}
+ location.reload();
+};
+var s=document.createElement('script');
+s.src='https://translate.google.com/translate_a/element.js?cb=initTrad';
+document.body.appendChild(s);
+function initTrad(){new google.translate.TranslateElement({pageLanguage:'fr',includedLanguages:'ar'},'google_translate_element');}
+var div=document.createElement('div');div.id='google_translate_element';div.style.display='none';document.body.appendChild(div);
 </script></body>
 </html>
