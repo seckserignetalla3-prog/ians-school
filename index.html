@@ -1491,4 +1491,11 @@ getDocs(collection(db, "eleves")).then(s => {
 <script>
 let cartes=[...document.querySelectorAll('h3')].filter(h=>h.textContent.includes('Permis de conduire'));
 if(cartes.length>1) cartes[1].closest('.classe').remove();
+</script><script>
+let sec=document.getElementById('permis');
+if(sec){
+let p=sec.querySelector('p')||document.createElement('p');
+p.textContent="Notre établissement ne se limite pas à la réussite scolaire : il prépare également ses élèves à la vie active. À travers une formation à la conduite automobile et à la sécurité routière, nous les accompagnons vers l'obtention de leur permis de conduire, afin qu'ils puissent, sous réserve de remplir les conditions légales, obtenir leur permis avant même leur baccalauréat. Notre ambition est de former des jeunes instruits, responsables, autonomes et prêts à affronter les défis de la vie.";
+sec.appendChild(p);
+}
 </script>
