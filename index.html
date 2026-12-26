@@ -1367,5 +1367,14 @@ btn.textContent=btn.textContent.replace('🔊','🔇');
 enCours=btn;
 speechSynthesis.speak(voix);
 }
+</script><style>nav{display:none!important}</style>
+<script>
+document.querySelectorAll('button,div,a').forEach(function(e){
+let t=(e.innerText||'').trim();
+if(t==='Écouter'||t==='🔊 Écouter'||t==='Arrêter'||t==='🔊 Présentation'||t==='🔊 Directeur'||t==='🔇 Présentation'||t==='🔇 Directeur'){
+e.style.display='none';
+if(e.parentElement&&getComputedStyle(e.parentElement).position==='fixed')e.parentElement.style.display='none';
+}
+});
 </script></body>
 </html>
