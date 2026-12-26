@@ -1498,4 +1498,15 @@ let p=sec.querySelector('p')||document.createElement('p');
 p.textContent="Notre établissement ne se limite pas à la réussite scolaire : il prépare également ses élèves à la vie active. À travers une formation à la conduite automobile et à la sécurité routière, nous les accompagnons vers l'obtention de leur permis de conduire, afin qu'ils puissent, sous réserve de remplir les conditions légales, obtenir leur permis avant même leur baccalauréat. Notre ambition est de former des jeunes instruits, responsables, autonomes et prêts à affronter les défis de la vie.";
 sec.appendChild(p);
 }
+</script><script>
+let t2=[...document.querySelectorAll('h3')].find(h=>h.textContent.includes('Permis de conduire'));
+if(t2){
+t2.closest('.classe').addEventListener('click',function(e){
+e.stopPropagation();
+let page=document.createElement('div');
+page.style.cssText="position:fixed;inset:0;background:white;z-index:9999;padding:40px;overflow:auto;font-family:Arial";
+page.innerHTML="<h2 style='color:#0a5c2e'>🚗 Permis de conduire</h2><p style='font-size:18px;line-height:1.7;text-align:justify'>Notre établissement ne se limite pas à la réussite scolaire : il prépare également ses élèves à la vie active. À travers une formation à la conduite automobile et à la sécurité routière, nous les accompagnons vers l'obtention de leur permis de conduire, afin qu'ils puissent, sous réserve de remplir les conditions légales, obtenir leur permis avant même leur baccalauréat. Notre ambition est de former des jeunes instruits, responsables, autonomes et prêts à affronter les défis de la vie.</p><button onclick='this.parentElement.remove()' style='background:#0a5c2e;color:white;border:none;padding:12px 25px;border-radius:8px;font-size:16px;cursor:pointer'>← Retour</button>";
+document.body.appendChild(page);
+},true);
+}
 </script>
