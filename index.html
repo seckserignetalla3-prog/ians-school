@@ -1395,5 +1395,21 @@ if(audioR.paused){audioR.play();btnR.textContent='🔇 Arrêter';}
 else{audioR.pause();btnR.textContent='🔊 Récitation';}
 };
 audioR.onended=function(){btnR.textContent='🔊 Récitation';};
+</script><script>
+function cacherBacFort(){
+Array.from(document.body.children).forEach(function(e){
+let t=e.innerText||'';
+if(t.includes('Bac 2018')&&t.includes('Fermer')){e.style.setProperty('display','none','important');}
+});
+document.querySelectorAll('div').forEach(function(e){
+let t=e.innerText||'';
+let p=getComputedStyle(e).position;
+if(t.includes('Bac 2018, première promotion')&&(p==='fixed'||p==='absolute')){
+e.style.setProperty('display','none','important');
+}
+});
+}
+cacherBacFort();
+let n=0;let timer=setInterval(function(){cacherBacFort();n++;if(n>20)clearInterval(timer);},500);
 </script></body>
 </html>
