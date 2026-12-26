@@ -1411,5 +1411,17 @@ e.style.setProperty('display','none','important');
 }
 cacherBacFort();
 let n=0;let timer=setInterval(function(){cacherBacFort();n++;if(n>20)clearInterval(timer);},500);
+</script><style>button:empty,a:empty{display:none!important}</style>
+<script>
+function cacherBarreBlanche(){
+document.querySelectorAll('div,button,a,p').forEach(function(e){
+let r=e.getBoundingClientRect();
+let t=(e.innerText||'').trim();
+if(t===''&&r.top>0&&r.top<300&&r.width>300&&r.height>25&&r.height<90){
+e.style.setProperty('display','none','important');
+}
+});
+}
+cacherBarreBlanche();setTimeout(cacherBarreBlanche,800);
 </script></body>
 </html>
