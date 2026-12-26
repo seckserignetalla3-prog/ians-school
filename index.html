@@ -1376,5 +1376,24 @@ e.style.display='none';
 if(e.parentElement&&getComputedStyle(e.parentElement).position==='fixed')e.parentElement.style.display='none';
 }
 });
+</script><button id="btnRecitation" style="position:fixed;left:15px;bottom:15px;z-index:999;width:auto;padding:12px 18px;border-radius:30px;background:#0b6b3a;color:white;border:2px solid #c9a227;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3)">🔊 Récitation</button>
+<audio id="audioRecitation" src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/1.mp3" preload="none"></audio>
+<script>
+function cacherBac(){
+document.querySelectorAll('div').forEach(function(e){
+let t=e.innerText||'';
+if(t.includes('Réussite au Bac')&&t.includes('Fermer')&&getComputedStyle(e).position==='fixed'){
+e.style.display='none';
+}
+});
+}
+cacherBac();setTimeout(cacherBac,500);setTimeout(cacherBac,1500);setTimeout(cacherBac,3000);
+let audioR=document.getElementById('audioRecitation');
+let btnR=document.getElementById('btnRecitation');
+btnR.onclick=function(){
+if(audioR.paused){audioR.play();btnR.textContent='🔇 Arrêter';}
+else{audioR.pause();btnR.textContent='🔊 Récitation';}
+};
+audioR.onended=function(){btnR.textContent='🔊 Récitation';};
 </script></body>
 </html>
