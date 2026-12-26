@@ -1473,4 +1473,13 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db = getFirestore(app);
+getDocs(collection(db, "eleves")).then(s => {
+  if (!s.empty) {
+    eleves.length = 0;
+    s.forEach(d => eleves.push(d.data()));
+    console.log("Eleves charges depuis Firebase :", eleves.length);
+  }
+}).catch(e => console.error(e));
   </script>
