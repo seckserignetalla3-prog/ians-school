@@ -1423,5 +1423,17 @@ e.style.setProperty('display','none','important');
 });
 }
 cacherBarreBlanche();setTimeout(cacherBarreBlanche,800);
-</script></body>
+</script><<script>
+function cacherBarre2(){
+document.querySelectorAll('body *').forEach(function(e){
+let r=e.getBoundingClientRect();
+let t=(e.innerText||e.value||'').trim();
+let bg=getComputedStyle(e).backgroundColor;
+if(t===''&&r.top>50&&r.top<400&&r.width>400&&r.height>25&&r.height<90&&(bg==='rgb(255, 255, 255)'||bg==='rgba(255, 255, 255, 0.95)')){
+e.style.setProperty('display','none','important');
+}
+});
+}
+cacherBarre2();setTimeout(cacherBarre2,800);setTimeout(cacherBarre2,2000);
+</script>/body>
 </html>
