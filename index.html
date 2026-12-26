@@ -191,7 +191,8 @@ footer{background:linear-gradient(135deg,#064e2a,#0b6b3a);color:white;text-align
 <div class="classe" onclick="afficher('moyen',this)"><div class="icone">📚</div><h3>Moyen</h3><p>De la 6ème à la 3ème<br><b>Examen : BFEM</b></p><p class="clique">Cliquez pour voir ➜</p></div>
 <div class="classe" onclick="afficher('secondaire',this)"><div class="icone">🎓</div><h3>Secondaire</h3><p>De la Seconde à la Terminale<br><b>Examen : Baccalauréat</b></p><p class="clique">Cliquez pour voir ➜</p></div>
 <div class="classe" onclick="afficher('taekwondo',this)"><div class="icone">🥋</div><h3>Taekwondo</h3><p>Discipline, persévérance, jusqu'à la ceinture noire.</p><p class="clique">Cliquez pour voir ➜</p></div>
-<div class="classe" onclick="afficher('informatique',this)"><div class="icone">💻</div><h3>Informatique</h3><p>Préparer les élèves au monde moderne.</p><p class="clique">Cliquez pour voir ➜</p></div>
+<div class="classe" onclick="afficher('informatique',this)"><div class="icone">💻</div><h3>Informatique</h3><p>Préparer les élèves au monde moderne.</p><p class="clique">Cliquez pour voir ➜</p></div><div class="classe" onclick="afficher('permis',this)"><div class="icone">🚗</div><h3>Permis de conduire</h3><p>Cliquez pour voir les détails</p></div>
+  <div class="classe" onclick="afficher('permis',this)"><div class="icone">🚗</div><h3>Permis de conduire</h3><p>Cliquez pour voir les détails</p></div>
 </div>
 </section>
 <section id="tarifs">
@@ -320,6 +321,7 @@ moyen:"<h3>📚 Moyen (6ème à 3ème)</h3><ul><li>🎒 6ème, 5ème, 4ème, 3è
 secondaire:"<h3>🎓 Secondaire (Seconde à Terminale)</h3><ul><li>🎒 Seconde, Première, Terminale</li><li>📚 Préparation sérieuse aux examens</li><li>🏆 Examen : <b>Baccalauréat</b> (100% de réussite)</li></ul>",
 taekwondo:"<h3>🥋 Taekwondo</h3><ul><li>💪 Développement physique</li><li>🧠 Discipline, respect et persévérance</li><li>🏅 Jusqu'à la <b>ceinture noire</b></li></ul>",
 informatique:"<h3>💻 Informatique</h3><ul><li>🖥️ Découverte de l'ordinateur</li><li>⌨️ Clavier et logiciels de base</li><li>🌍 Nouvelles technologies</li></ul>"
+,permis:"<h3>🚗 Permis de conduire</h3><ul><li>📘 Code de la route</li><li>🚗 Conduite pratique</li><li>✅ Préparation à l'examen</li></ul>"
 };
 function afficher(nom,caseCliquee){
 document.querySelectorAll(".classe").forEach(c=>c.classList.remove("active"));
