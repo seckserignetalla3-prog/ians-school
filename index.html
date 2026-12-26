@@ -331,10 +331,15 @@ d.style.display="block";
 d.innerHTML=details[nom]+"<a class='inscrire' href='#inscription'>📝 Inscrire mon enfant</a>";
 d.scrollIntoView({behavior:"smooth",block:"center"});
 }
-let eleves=[
-{matricule:"IANS001",code:"1234",nom:"Exemple Élève 1",classe:"CM2",coran:"3 Corans mémorisés",moyenne:"16,50 / 20",absences:"2 absences",remarque:"Élève sérieux et discipliné. Continue ainsi !"},
-{matricule:"IANS002",code:"5678",nom:"Exemple Élève 2",classe:"3ème",coran:"5 Corans mémorisés",moyenne:"15,25 / 20",absences:"0 absence",remarque:"Très bon travail, prêt pour le BFEM."}
-];
+;let eleves=[];
+fetch("https://docs.google.com/spreadsheets/d/e/2PACX-1vT6JlyNKdRigPv72zTcB1DxVQtKlc8fP8oJqNUwjRuFn-PMxGwf99_101eiLZjk_8KePsSuLStMUSHG/pub?output=csv")
+.then(r=>r.text()).then(t=>{
+let lignes=t.trim().split("\n").slice(1);
+eleves=lignes.map(l=>{
+let c=l.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g).map(x=>x.replace(/^"|"$/g,""));
+return {matricule:c[0],code:c[1],nom:c[2],classe:c[3],coran:c[4],moyenne:c[5],absences:c[6],remarque:c[7]};
+});
+});
 function voirDossier(){
 let m=document.getElementById("matricule").value.trim().toUpperCase();
 let c=document.getElementById("code").value.trim();
