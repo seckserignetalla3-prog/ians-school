@@ -1488,3 +1488,7 @@ getDocs(collection(db, "eleves")).then(s => {
   }
 }).catch(e => console.error(e));
   </script>
+<script>
+let cartes=[...document.querySelectorAll('h3')].filter(h=>h.textContent.includes('Permis de conduire'));
+if(cartes.length>1) cartes[1].closest('.classe').remove();
+</script>
