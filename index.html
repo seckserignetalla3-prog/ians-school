@@ -1509,4 +1509,10 @@ page.innerHTML="<h2 style='color:#0a5c2e'>🚗 Permis de conduire</h2><p style='
 document.body.appendChild(page);
 },true);
 }
+</script><script>
+document.querySelectorAll('*').forEach(el=>{
+if(el.children.length===0 && el.textContent.includes('Réunion des parents')){
+el.textContent=el.textContent.replace(/Réunion des parents chaque 2 mois à l'école/g,"La visite des parents d'élèves se fera chaque deux mois à l'école");
+}
+});
 </script>
