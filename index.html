@@ -1779,4 +1779,39 @@ document.body.insertAdjacentHTML('beforeend', `
 </div>
 </div>
 </section>`);
+</script><script>
+let champMat=[...document.querySelectorAll('input')].find(i=>i.placeholder.includes('Matricule'));
+let champCode=[...document.querySelectorAll('input')].find(i=>i.placeholder.includes('Code secret'));
+let bouton=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Voir le dossier'));
+
+if(champCode) champCode.style.display='none';
+document.querySelectorAll('p').forEach(p=>{
+  if(p.textContent.includes('code secret'))
+    p.textContent="Parent, entrez seulement le matricule de votre enfant pour voir son dossier.";
+});
+
+let resultat=document.createElement('div');
+resultat.style.cssText="max-width:600px;margin:25px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.15);text-align:left;font-family:Arial;display:none";
+bouton.after(resultat);
+
+let nouveauBouton=bouton.cloneNode(true);
+bouton.replaceWith(nouveauBouton);
+
+nouveauBouton.onclick=async()=>{
+  let mat=champMat.value.replace(/[^a-z0-9]/gi,'').toUpperCase();
+  resultat.style.display='block';
+  resultat.innerHTML="⏳ Recherche du dossier...";
+  let url="https://docs.google.com/spreadsheets/d/1McUpD02bbkFvxH9Hh2zsJGBe-7DVN3S1YiXQZJuRUvI/gviz/tq?tqx=out:json";
+  let txt=await (await fetch(url)).text();
+  let data=JSON.parse(txt.substring(47,txt.length-2));
+  let cols=data.table.cols.map(c=>c.label);
+  let ligne=data.table.rows.find(r=>
+    String(r.c[0]?.v||"").replace(/[^a-z0-9]/gi,'').toUpperCase()==mat);
+  if(!ligne){
+    resultat.innerHTML="<b style='color:red'>❌ Matricule introuvable</b>";
+    return;
+  }
+  resultat.innerHTML="<h3 style='color:#0b6b3a;text-align:center'>📁 Dossier de l'élève</h3>"+
+  cols.map((c,i)=>i==1?"":`<p><b>${c} :</b> ${ligne.c[i]?.f||ligne.c[i]?.v||"-"}</p>`).join("");
+};
 </script>
