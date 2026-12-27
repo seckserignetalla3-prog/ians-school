@@ -1814,4 +1814,32 @@ nouveauBouton.onclick=async()=>{
   resultat.innerHTML="<h3 style='color:#0b6b3a;text-align:center'>📁 Dossier de l'élève</h3>"+
   cols.map((c,i)=>i==1?"":`<p><b>${c} :</b> ${ligne.c[i]?.f||ligne.c[i]?.v||"-"}</p>`).join("");
 };
+</script><script>
+let champMat3=[...document.querySelectorAll('input')].find(i=>i.placeholder.includes('Matricule'));
+let bouton3=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Voir le dossier'));
+
+let resultat3=document.createElement('div');
+resultat3.style.cssText="max-width:600px;margin:25px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.15);text-align:left;font-family:Arial;display:none";
+bouton3.after(resultat3);
+
+let nouveauBouton3=bouton3.cloneNode(true);
+bouton3.replaceWith(nouveauBouton3);
+
+nouveauBouton3.onclick=async()=>{
+  let mat=champMat3.value.replace(/[^a-z0-9]/gi,'').toUpperCase();
+  resultat3.style.display='block';
+  resultat3.innerHTML="⏳ Recherche du dossier...";
+  let url="https://docs.google.com/spreadsheets/d/1McUpD02bbkFvxH9Hh2zsJGBe-7DVN3S1YiXQZJuRUvI/gviz/tq?tqx=out:json&headers=1";
+  let txt=await (await fetch(url)).text();
+  let data=JSON.parse(txt.substring(47,txt.length-2));
+  let titres=["Matricule","Prénom","Nom","Lieu de naissance","Année d'inscription","Niveau d'étude","Moyenne","Observation"];
+  let ligne=data.table.rows.find(r=>
+    String(r.c[0]?.v||"").replace(/[^a-z0-9]/gi,'').toUpperCase()==mat);
+  if(!ligne){
+    resultat3.innerHTML="<b style='color:red'>❌ Matricule introuvable</b>";
+    return;
+  }
+  resultat3.innerHTML="<h3 style='color:#0b6b3a;text-align:center'>📁 Dossier de l'élève</h3>"+
+  titres.map((t,i)=>`<p><b>${t} :</b> ${ligne.c[i]?.f||ligne.c[i]?.v||"-"}</p>`).join("");
+};
 </script>
