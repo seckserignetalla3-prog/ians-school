@@ -1698,4 +1698,32 @@ c.style.transformOrigin='top center';
 c.style.marginBottom='-70px';
 });
 },1000);
+</script><script>
+let boite=document.createElement('div');
+boite.style.cssText="max-width:520px;margin:40px auto;background:white;padding:28px;border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.18);text-align:center;font-family:Arial";
+boite.innerHTML=`
+<h2 style="color:#0b6b3a">🔐 Espace parent</h2>
+<p>Entrez le matricule et le code de l'élève</p>
+<input id="mat" placeholder="Matricule : IANS-001" style="width:90%;padding:14px;margin:8px;border-radius:12px;border:2px solid #0b6b3a;font-size:16px">
+<input id="cod" placeholder="Code secret" style="width:90%;padding:14px;margin:8px;border-radius:12px;border:2px solid #0b6b3a;font-size:16px">
+<button id="voir" style="background:#0b6b3a;color:white;border:0;padding:14px 34px;border-radius:30px;font-size:17px;font-weight:bold;cursor:pointer">Voir le dossier</button>
+<div id="dossier" style="text-align:left;margin-top:20px"></div>`;
+document.body.appendChild(boite);
+
+document.getElementById('voir').onclick=async()=>{
+let mat=document.getElementById('mat').value.trim().toUpperCase();
+let cod=document.getElementById('cod').value.trim();
+let zone=document.getElementById('dossier');
+zone.innerHTML="⏳ Recherche...";
+let url="https://docs.google.com/spreadsheets/d/1McUpD02bbkFvxH9Hh2zsJGBe-7DVN3S1YiXQZJuRUvI/gviz/tq?tqx=out:json";
+let txt=await (await fetch(url)).text();
+let data=JSON.parse(txt.substring(47,txt.length-2));
+let cols=data.table.cols.map(c=>c.label);
+let ligne=data.table.rows.find(r=>
+String(r.c[0]?.v||"").trim().toUpperCase()==mat &&
+String(r.c[1]?.v||"").trim()==cod);
+if(!ligne){zone.innerHTML="<b style='color:red'>❌ Matricule ou code incorrect</b>";return;}
+zone.innerHTML="<h3 style='color:#0b6b3a'>📁 Dossier de l'élève</h3>"+
+cols.map((c,i)=>i==1?"":`<p><b>${c} :</b> ${ligne.c[i]?.f||ligne.c[i]?.v||"-"}</p>`).join("");
+};
 </script>
