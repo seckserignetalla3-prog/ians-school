@@ -1650,4 +1650,14 @@ if(d.textContent.includes('Élèves mémorisants'))d.textContent="🏛️ Visite
 if(d.textContent.includes('Les enseignants'))d.textContent="👨‍🏫 L'équipe pédagogique";
 });
 },4000);
+</script><script>
+setTimeout(()=>{
+document.querySelectorAll('#galerie img').forEach(p=>{
+if(p.src.includes('2026-12-27')){
+p.style.height='auto';
+p.parentElement.style.overflow='visible';
+p.parentElement.style.height='auto';
+}
+});
+},4500);
 </script>
