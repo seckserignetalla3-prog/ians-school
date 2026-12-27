@@ -1733,4 +1733,11 @@ document.querySelectorAll('h1,h2,h3').forEach(t=>{
     bloc.remove();
   }
 });
+</script><script>
+document.querySelectorAll('h1,h2,h3').forEach(t=>{
+  if(t.textContent.includes('Nos tarifs')){
+    let bloc=t.closest('section') || t.parentElement.parentElement;
+    bloc.remove();
+  }
+});
 </script>
