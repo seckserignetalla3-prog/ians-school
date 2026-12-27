@@ -1842,4 +1842,22 @@ nouveauBouton3.onclick=async()=>{
   resultat3.innerHTML="<h3 style='color:#0b6b3a;text-align:center'>📁 Dossier de l'élève</h3>"+
   titres.map((t,i)=>`<p><b>${t} :</b> ${ligne.c[i]?.f||ligne.c[i]?.v||"-"}</p>`).join("");
 };
+</script><script>
+let btnGoogle=document.createElement('button');
+btnGoogle.innerHTML='🔵 Se connecter avec Google';
+btnGoogle.style.cssText="background:white;color:#333;border:2px solid #ccc;padding:15px 25px;border-radius:12px;margin:6px;font-weight:bold;display:block;margin:12px auto";
+document.getElementById('btnConnecter').after(btnGoogle);
+
+btnGoogle.onclick=async()=>{
+  try{
+    let provider=new firebase.auth.GoogleAuthProvider();
+    let result=await firebase.auth().signInWithPopup(provider);
+    let email=result.user.email;
+    let mat=document.getElementById('matParent').value||localStorage.getItem('mat_'+email);
+    if(mat) localStorage.setItem('mat_'+email,mat);
+    msg.textContent="✅ Connecté avec Google : "+email;
+    if(mat) afficherDossier(mat);
+    else msg.textContent="✅ Connecté : "+email+" — écris le matricule de ton enfant, puis reclique sur Google";
+  }catch(e){msg.textContent="❌ "+e.message;}
+};
 </script>
