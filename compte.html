@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compte Parent - IANS School</title>
+</head>
+<body style="margin:0;background:#f4faf6;font-family:Arial;text-align:center;padding:40px 20px">
+<h2 style="color:#0b6b3a;font-size:34px">🔐 Compte Parent</h2>
+<p>Créez votre compte pour voir le dossier de votre enfant</p>
+<input id="emailParent" type="email" placeholder="Votre email" style="display:block;width:90%;max-width:420px;margin:12px auto;padding:15px;border-radius:12px;border:1px solid #ccc">
+<input id="passParent" type="password" placeholder="Mot de passe (6 caractères minimum)" style="display:block;width:90%;max-width:420px;margin:12px auto;padding:15px;border-radius:12px;border:1px solid #ccc">
+<input id="matParent" placeholder="Matricule de l'enfant, ex: IANS001" style="display:block;width:90%;max-width:420px;margin:12px auto;padding:15px;border-radius:12px;border:1px solid #ccc">
+<button id="btnInscrire" style="background:#0b6b3a;color:white;border:0;padding:15px 25px;border-radius:12px;margin:6px;font-weight:bold">Créer mon compte</button>
+<button id="btnConnecter" style="background:#f5b301;color:black;border:0;padding:15px 25px;border-radius:12px;margin:6px;font-weight:bold">Se connecter</button>
+<button id="btnDeconnecter" style="display:none;background:#c0392b;color:white;border:0;padding:15px 25px;border-radius:12px;margin:6px;font-weight:bold">Se déconnecter</button>
+<p id="messageParent" style="font-weight:bold"></p>
+<div id="dossierParent" style="max-width:600px;margin:20px auto;background:white;padding:25px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.15);text-align:left;display:none"></div>
+<p><a href="index.html">⬅ Retour au site</a></p>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyB-NyZ4c011flAJahI7TzMD_D-nBPRwepQ",
+  authDomain:"ians-school.firebaseapp.com",
+  projectId:"ians-school",
+  storageBucket:"ians-school.firebasestorage.app",
+  messagingSenderId:"329157862172",
+  appId:"1:329157862172:web:a69f3fb1522f8c5c7710d9"
+});
+let msg=document.getElementById('messageParent');
+async function afficherDossier(matricule){
+  let boite=document.getElementById('dossierParent');
+  boite.style.display='block';
+  boite.innerHTML="⏳ Recherche du dossier...";
+  let url="https://docs.google.com/spreadsheets/d/1McUpD02bbkFvxH9Hh2zsJGBe-7DVN3S1YiXQZJuRUvI/gviz/tq?tqx=out:json&headers=1";
+  let txt=await (await fetch(url)).text();
+  let data=JSON.parse(txt.substring(47,txt.length-2));
+  let titres=["Matricule","Prénom","Nom","Lieu de naissance","Année d'inscription","Niveau d'étude","Moyenne","Observation"];
+  let mat=matricule.replace(/[^a-z0-9]/gi,'').toUpperCase();
+  let ligne=data.table.rows.find(r=>String(r.c[0]?.v||"").replace(/[^a-z0-9]/gi,'').toUpperCase()==mat);
+  if(!ligne){boite.innerHTML="<b style='color:red'>❌ Matricule introuvable</b>";return;}
+  boite.innerHTML="<h3 style='color:#0b6b3a;text-align:center'>📁 Dossier de l'élève</h3>"+
+  titres.map((t,i)=>`<p><b>${t} :</b> ${ligne.c[i]?.f||ligne.c[i]?.v||"-"}</p>`).join("");
+}
+document.getElementById('btnInscrire').onclick=async()=>{
+  try{
+    let email=document.getElementById('emailParent').value;
+    let pass=document.getElementById('passParent').value;
+    let mat=document.getElementById('matParent').value;
+    await firebase.auth().createUserWithEmailAndPassword(email,pass);
+    localStorage.setItem('mat_'+email,mat);
+    msg.textContent="✅ Compte créé, bienvenue !";
+    afficherDossier(mat);
+  }catch(e){msg.textContent="❌ "+e.message;}
+};
+document.getElementById('btnConnecter').onclick=async()=>{
+  try{
+    let email=document.getElementById('emailParent').value;
+    let pass=document.getElementById('passParent').value;
+    await firebase.auth().signInWithEmailAndPassword(email,pass);
+    let mat=document.getElementById('matParent').value||localStorage.getItem('mat_'+email);
+    msg.textContent="✅ Connecté : "+email;
+    if(mat) afficherDossier(mat);
+  }catch(e){msg.textContent="❌ Email ou mot de passe incorrect";}
+};
+document.getElementById('btnDeconnecter').onclick=()=>firebase.auth().signOut();
+firebase.auth().onAuthStateChanged(user=>{
+  document.getElementById('btnDeconnecter').style.display=user?'inline-block':'none';
+  if(user) msg.textContent="✅ Connecté : "+user.email;
+});
+</script>
+</body>
+</html>
