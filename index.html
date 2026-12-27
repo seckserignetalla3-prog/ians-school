@@ -1726,4 +1726,11 @@ if(!ligne){zone.innerHTML="<b style='color:red'>❌ Matricule ou code incorrect<
 zone.innerHTML="<h3 style='color:#0b6b3a'>📁 Dossier de l'élève</h3>"+
 cols.map((c,i)=>i==1?"":`<p><b>${c} :</b> ${ligne.c[i]?.f||ligne.c[i]?.v||"-"}</p>`).join("");
 };
+</script><script>
+document.querySelectorAll('h1,h2,h3').forEach(t=>{
+  if(t.textContent.includes('Paiement Orange Money')){
+    let bloc=t.closest('section') || t.parentElement.parentElement;
+    bloc.remove();
+  }
+});
 </script>
