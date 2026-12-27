@@ -1687,4 +1687,15 @@ c.style.transformOrigin='top center';
 c.style.marginBottom='-90px';
 });
 },1000);
+</script><script>
+setTimeout(()=>{
+let cartes=[...document.querySelectorAll('div')].filter(d=>
+(d.textContent.includes('55 000 FCFA')||d.textContent.includes('30 000 FCFA')));
+cartes.sort((a,b)=>a.textContent.length-b.textContent.length);
+cartes.slice(0,2).forEach(c=>{
+c.style.transform='scale(0.78)';
+c.style.transformOrigin='top center';
+c.style.marginBottom='-70px';
+});
+},1000);
 </script>
