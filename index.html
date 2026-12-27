@@ -1675,4 +1675,16 @@ document.querySelectorAll('#galerie div div').forEach(d=>{
 if(d.textContent.includes('directeur pédagogique'))d.textContent="📖 Formation coranique";
 });
 },5500);
+</script><script>
+setTimeout(()=>{
+let cartes=[...document.querySelectorAll('div')].filter(d=>
+(d.textContent.includes('Composez #144#')||d.textContent.includes("Ouvrez l'application Wave"))
+&&d.textContent.includes('Copier le numéro'));
+cartes.sort((a,b)=>a.textContent.length-b.textContent.length);
+cartes.slice(0,2).forEach(c=>{
+c.style.transform='scale(0.78)';
+c.style.transformOrigin='top center';
+c.style.marginBottom='-90px';
+});
+},1000);
 </script>
