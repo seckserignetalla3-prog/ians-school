@@ -1604,4 +1604,21 @@ if(h.textContent.includes('Statistiques de réussite')){
 h.closest('section').remove();
 }
 });
+</script><script>
+setTimeout(()=>{
+let photos=[...document.querySelectorAll('#galerie img')];
+let garder=[0,1,9,photos.length-3];
+let noms=["💻 Cours informatique","🥋 Taekwondo","🎉 Cérémonie de l'école","🏛️ Visite à l'Assemblée nationale"];
+photos.forEach((p,i)=>{if(!garder.includes(i))p.remove();});
+garder.forEach((num,j)=>{
+let p=photos[num];
+let boite=document.createElement('div');
+boite.style.cssText="background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.15);text-align:center";
+p.before(boite);boite.appendChild(p);
+let nom=document.createElement('div');
+nom.textContent=noms[j];
+nom.style.cssText="background:#0b6b3a;color:white;font-weight:bold;padding:12px;font-size:17px";
+boite.appendChild(nom);
+});
+},2500);
 </script>
