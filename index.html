@@ -1532,4 +1532,34 @@ if(cibles[0]){
 cibles[0].textContent="La visite des parents d'élèves se fera chaque deux mois à l'école";
 cibles[0].style.cssText="background:#0b6b3a;color:white;padding:6px 14px;border-radius:20px;font-weight:bold";
 }
+</script><script>
+let menu=document.createElement('div');
+menu.style.cssText="position:fixed;top:0;left:0;right:0;background:#0b6b3a;z-index:9999;display:flex;gap:5px;overflow-x:auto;padding:10px;box-shadow:0 2px 8px rgba(0,0,0,.3)";
+let rubriques=[
+["🏠 Accueil","accueil"],
+["🏫 Notre établissement","etablissement"],
+["🎓 Nos formations","formations"],
+["🏆 Statistiques de réussite","statistiques"],
+["📸 Galerie et cérémonies","galerie"],
+["📝 Contact et inscription","contact"]
+];
+rubriques.forEach(r=>{
+let a=document.createElement('a');
+a.textContent=r[0];a.href="#"+r[1];
+a.style.cssText="color:white;text-decoration:none;font-weight:bold;font-size:14px;white-space:nowrap;padding:6px 12px;border-radius:20px;background:rgba(255,255,255,.15)";
+menu.appendChild(a);
+});
+document.body.appendChild(menu);
+document.body.style.paddingTop="60px";
+document.documentElement.style.scrollBehavior="smooth";
+document.querySelectorAll('h1,h2,h3,section,div').forEach(el=>{
+let t=el.textContent.toLowerCase();
+if(el.children.length<5){
+if(t.includes('présentation de l')&&!document.getElementById('etablissement'))el.id='etablissement';
+if(t.includes('nos classes')&&!document.getElementById('formations'))el.id='formations';
+if(t.includes('réussite au')&&!document.getElementById('statistiques'))el.id='statistiques';
+if(t.includes('événements et la vie')&&!document.getElementById('galerie'))el.id='galerie';
+if(t.includes('inscription en ligne')&&!document.getElementById('contact'))el.id='contact';
+}
+});
 </script>
