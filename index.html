@@ -1761,4 +1761,22 @@ frais.innerHTML=`
 </div>`;
 let pied=document.querySelector('footer');
 if(pied){pied.before(frais);}else{document.body.appendChild(frais);}
+</script><script>
+document.body.insertAdjacentHTML('beforeend', `
+<section style="background:#eaf7ef;padding:50px 20px;text-align:center;font-family:Arial">
+<h2 style="color:#0b6b3a;font-size:36px">💰 Frais de scolarité</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:25px">
+<div style="background:white;width:290px;padding:28px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.18)">
+<div style="font-size:40px">📝</div>
+<h3 style="color:#0b6b3a;font-size:24px">Inscription</h3>
+<p style="font-size:34px;font-weight:bold">55 000 FCFA</p>
+</div>
+<div style="background:#0b6b3a;color:white;width:290px;padding:28px;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,.18)">
+<div style="font-size:40px">📅</div>
+<h3 style="font-size:24px">Mensualité</h3>
+<p style="font-size:34px;font-weight:bold">30 000 FCFA</p>
+<p>Par mois</p>
+</div>
+</div>
+</section>`);
 </script>
