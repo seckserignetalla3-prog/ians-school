@@ -1598,4 +1598,10 @@ ${[['CFEE','#0b6b3a'],['BFEM','#c9a227'],['BAC','#064e2a']].map(x=>`
 </table></div>`;
 let classes=document.getElementById('classes');
 if(classes)classes.before(stats);
+</script><script>
+document.querySelectorAll('h2').forEach(h=>{
+if(h.textContent.includes('Statistiques de réussite')){
+h.closest('section').remove();
+}
+});
 </script>
